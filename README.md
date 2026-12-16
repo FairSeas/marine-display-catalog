@@ -3,6 +3,10 @@
 Open screen designs for small homemade boat displays. Each design has pictures, a description of the layout, the boat data
 it needs, and a prompt you can paste into Claude, ChatGPT or another assistant to make your own version.
 
+> **A supplement, not a replacement.** These displays are meant to add redundancy, a better view and more fun sailing.
+> They are not intended to replace your boat's primary instruments, and should only listen to the boat's data, never
+> interfere with it.
+
 **[Open the catalog](https://fairseas.github.io/marine-display-catalog/)**
 
 | Wind | Anchor watch | Engines | Boat attitude |
@@ -23,7 +27,7 @@ The catalog starts with seventeen designs from [FairSeas](https://github.com/Fai
 
 ## Safety
 
-These are hobby designs with no warranty. Use your boat's own instruments for navigation and engine monitoring. The
+These are hobby designs with no warranty. Use your boat's primary instruments for navigation and engine monitoring. The
 prompts ask for displays that only read data and never send anything to the boat's network.
 
 ## License

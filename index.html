@@ -51,7 +51,7 @@ footer{margin-top:56px;padding-bottom:40px;border-top:1px solid var(--line);padd
 <header id="top"></header>
 <main id="app"><p>Loading designs…</p></main>
 <footer>
-  <p>Hobby designs with no warranty. Use your boat's own instruments for navigation and engine monitoring.</p>
+  <p>Hobby designs with no warranty. Use your boat's primary instruments for navigation and engine monitoring.</p>
   <p><a href="https://github.com/FairSeas/marine-display-catalog">Catalog on GitHub</a> · <a href="https://github.com/FairSeas/marine-display-catalog/blob/main/CONTRIBUTING.md">Add your design</a> · <a href="https://github.com/FairSeas">FairSeas</a></p>
 </footer>
 <script>
@@ -70,7 +70,7 @@ let DESIGNS=[],BOARDS=[],PROJECTS=[],cat='All',q='',look='normal',missing=0;
 const pic=(d,l)=>`designs/${d.id}/${d.pictures[l]||d.pictures.normal}`;
 function gallery(){
   document.title='Marine Display Catalog';
-  $('#top').innerHTML=`<h1>Marine Display Catalog</h1><p>Open screen designs for small homemade boat displays. Pick one, copy its prompt into Claude, ChatGPT or another assistant, and make your own version.</p>`;
+  $('#top').innerHTML=`<h1>Marine Display Catalog</h1><p>Open screen designs for small homemade boat displays. Pick one, copy its prompt into Claude, ChatGPT or another assistant, and make your own version.</p><p><b>A supplement, not a replacement.</b> These displays are meant to add redundancy, a better view and more fun sailing. They are not intended to replace your boat's primary instruments, and should only listen to the boat's data, never interfere with it.</p>`;
   const cats=['All',...new Set(DESIGNS.map(d=>d.category))];
   $('#app').innerHTML=`
   <div class="bar" role="group" aria-label="Category">${cats.map(c=>`<button data-cat="${esc(c)}" aria-pressed="${c===cat}">${esc(c)}</button>`).join('')}
