@@ -5,6 +5,7 @@
   "author": "FairSeas",
   "license": "MIT",
   "source": "https://github.com/FairSeas/FairSeas/tree/main/displays",
+  "guide": "https://github.com/FairSeas/FairSeas/blob/main/displays/GUIDE.md#anchor-watch",
   "screen": {
     "width": 480,
     "height": 480,

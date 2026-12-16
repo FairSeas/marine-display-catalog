@@ -19,8 +19,9 @@ Not used to GitHub? Open an issue with your pictures and a short description ins
 | `title`, `summary` | The name, and one sentence about what the screen is good for |
 | `category` | `Sailing`, `Navigation`, `Engine`, `Weather` or `System` |
 | `author`, `source` | Your name or nickname, and a link starting with `https://` |
+| `guide` | Optional link to instructions for this screen |
 | `license` | For example `MIT` or `CC BY 4.0` |
-| `screen` | Width and height in pixels, shape (`square`, `round` or `wide`) and size in inches |
+| `screen` | Width and height in pixels, shape (`square`, `round`, `wide` or `tall`) and size in inches |
 | `board` | An `id` from `boards/boards.json`, or `other` |
 | `pictures` | File names. Leave out `day` and `night` if you don't have them |
 | `simulated` | `true` if the pictures show simulated boat data |

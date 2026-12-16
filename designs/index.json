@@ -7,6 +7,8 @@
   "fairseas-anchor",
   "fairseas-engines",
   "fairseas-boat",
+  "fairseas-satellites",
+  "fairseas-compass-calibration",
   "fairseas-auto",
   "fairseas-forecast",
   "fairseas-weather",

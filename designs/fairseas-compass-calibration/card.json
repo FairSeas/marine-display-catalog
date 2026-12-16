@@ -1,0 +1,36 @@
+{
+  "title": "Compass calibration",
+  "category": "System",
+  "summary": "A phone page that guides you through calibrating a homemade compass, with a deviation card.",
+  "author": "FairSeas",
+  "license": "MIT",
+  "source": "https://github.com/FairSeas/FairSeas/tree/main/gps-box",
+  "guide": "https://github.com/FairSeas/FairSeas/blob/main/gps-box/README.md#calibrate-the-compass",
+  "screen": { "width": 390, "height": 844, "shape": "tall", "inches": 6 },
+  "board": "phone",
+  "pictures": { "normal": "normal.png" },
+  "simulated": true,
+  "data": [
+    { "label": "Magnetic heading", "signalk": "navigation.headingMagnetic", "unit": "rad" },
+    { "label": "Heel and pitch", "signalk": "navigation.attitude", "unit": "rad (roll, pitch)" },
+    { "label": "Rate of turn", "signalk": "navigation.rateOfTurn", "unit": "rad/s" },
+    { "label": "Calibration progress", "signalk": "not in Signal K: worked out from the raw compass and gyro readings in the sensor box", "unit": "% per axis, degrees turned" },
+    { "label": "Deviation card", "signalk": "not in Signal K: stored in the sensor box", "unit": "degrees, 8 headings" }
+  ],
+  "layout": [
+    "One column with a label on the left and the value on the right, easy to read on a phone in the cockpit.",
+    "Heading in large type. Below it in small type: whether it is being sent, the compass alone, field strength and mounting offset.",
+    "Compass calibration: two start links, 3D first and then circle, each marked done or not done. While one runs, show the instruction, the progress and the links Finish and save, and Cancel.",
+    "A field for the real heading now, which sets the mounting offset.",
+    "Deviation card: eight rows from N to NW with the box heading and its correction, a field to record a known heading, and a link to clear the card."
+  ],
+  "behavior": [
+    "3D calibration: the user turns the box every way. Show coverage for X, Y and Z, and save only when all three reach 75%.",
+    "Circle calibration: the boat turns slowly. Show the degrees turned, and save only after a full circle.",
+    "If the result is not good enough, say why and keep the old calibration. Cancel changes nothing.",
+    "Send no heading before the first calibration or while one is running.",
+    "Between recorded headings, work out the correction gradually. Keep everything through a power cut.",
+    "Refresh every 2 seconds while calibrating, otherwise every 5 seconds."
+  ],
+  "note": "This page changes settings in your own sensor box, never in the boat's equipment. It has no password, so anyone on the boat's Wi-Fi can use it. Do not steer an autopilot with a homemade compass."
+}

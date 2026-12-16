@@ -135,6 +135,7 @@ function detail(d){
     <img id="big" src="${esc(pic(d,look))}" width="480" height="480" alt="${esc(d.title)} screen">
     ${ls.length>1?`<div class="bar" role="group" aria-label="Colors">${ls.map(l=>`<button data-look="${l}" aria-pressed="${l===look}">${LOOK[l]}</button>`).join('')}</div>`:'<br>'}
     <p class="mut">${d.simulated?'Simulated boat data. ':''}By <a href="${link(d.source)}">${esc(d.author)}</a>, license ${esc(d.license)}. Made for ${bd&&bd.page?`<a href="${link(bd.page)}">${esc(bd.name)}</a>`:esc(bd?bd.name:d.board)}, ${d.screen.width}x${d.screen.height}.</p>
+    ${d.guide?`<p><a href="${link(d.guide)}">How to use this screen</a></p>`:''}
   </div><div>
     ${d.note?`<p class="note">${esc(d.note)}</p>`:''}
     <h3>Layout</h3><ul>${d.layout.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>

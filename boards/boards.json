@@ -4,5 +4,6 @@
   { "id": "round-480", "name": "Round display", "width": 480, "height": 480, "shape": "round" },
   { "id": "wide-800x480", "name": "Wide display, 4.3 to 7 inch", "width": 800, "height": 480, "shape": "wide" },
   { "id": "tablet", "name": "Tablet or laptop", "width": 1280, "height": 800, "shape": "wide" },
+  { "id": "phone", "name": "Phone", "width": 390, "height": 844, "shape": "tall" },
   { "id": "other", "name": "Something else" }
 ]

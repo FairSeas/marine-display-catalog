@@ -1,0 +1,38 @@
+{
+  "title": "Satellites and compass",
+  "category": "Navigation",
+  "summary": "Every GPS satellite on a sky plot and in a table, next to a compass with heel and pitch.",
+  "author": "FairSeas",
+  "license": "MIT",
+  "source": "https://github.com/FairSeas/FairSeas/tree/main/gps-box",
+  "guide": "https://github.com/FairSeas/FairSeas/blob/main/gps-box/README.md#satellites-page",
+  "screen": { "width": 1280, "height": 800, "shape": "wide", "inches": 10 },
+  "board": "tablet",
+  "pictures": { "normal": "normal.png" },
+  "simulated": true,
+  "data": [
+    { "label": "Satellites in view", "signalk": "navigation.gnss.satellitesInView (or NMEA 0183 GSV, which also gives each signal band)", "unit": "elevation and azimuth, signal in dB-Hz" },
+    { "label": "Satellites used in the fix", "signalk": "not in Signal K: NMEA 0183 GSA", "unit": "satellite numbers" },
+    { "label": "Fix type", "signalk": "navigation.gnss.methodQuality", "unit": "text" },
+    { "label": "Satellite spread (HDOP)", "signalk": "navigation.gnss.horizontalDilution", "unit": "ratio" },
+    { "label": "Position accuracy", "signalk": "navigation.gnss.horizontalAccuracy (added by the FairSeas plugin from NMEA 0183 GST)", "unit": "m" },
+    { "label": "Magnetic heading", "signalk": "navigation.headingMagnetic", "unit": "rad" },
+    { "label": "Magnetic variation", "signalk": "navigation.magneticVariation", "unit": "rad" },
+    { "label": "Heel and pitch", "signalk": "navigation.attitude", "unit": "rad (roll, pitch)" },
+    { "label": "Rate of turn", "signalk": "navigation.rateOfTurn", "unit": "rad/s" }
+  ],
+  "layout": [
+    "Top line: fix type, satellites used and in view, HDOP, accuracy, altitude and UTC time.",
+    "Left, top card: a compass card that turns under a fixed boat, with heading at the bow, rate of turn under the stern, and heel and pitch gauges below. True heading, variation and calibration status underneath.",
+    "Left, bottom card: round sky plot, north up. Center is straight overhead, the edge is the horizon. Solid dot: used. Ring: only in view. Bigger dot: stronger signal.",
+    "Right: a table grouped by satellite system with number, used or in view, elevation, azimuth, signal bar and bands.",
+    "One color per system: GPS blue, GLONASS red, Galileo green, BeiDou amber.",
+    "On a narrow screen the cards stack in one column. The page scrolls."
+  ],
+  "behavior": [
+    "Refresh every 2 seconds. Let the compass turn smoothly and the short way round.",
+    "Remove satellites that have not been heard for 10 seconds.",
+    "Show a red \"No GPS data\" label when the position stops, and a red message when the compass does not answer.",
+    "The page only shows data. It has nothing to set."
+  ]
+}
