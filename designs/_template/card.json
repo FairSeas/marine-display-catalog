@@ -1,0 +1,21 @@
+{
+  "title": "Tanks",
+  "category": "System",
+  "summary": "One sentence about what the screen shows and when it is useful.",
+  "author": "Your name or nickname",
+  "license": "MIT",
+  "source": "https://github.com/your-name/your-project",
+  "screen": { "width": 480, "height": 480, "shape": "square", "inches": 4 },
+  "board": "other",
+  "pictures": { "normal": "normal.png", "day": "day.png", "night": "night.png" },
+  "simulated": true,
+  "data": [
+    { "label": "Fresh water", "signalk": "tanks.freshWater.0.currentLevel", "unit": "ratio 0 to 1" }
+  ],
+  "layout": [
+    "What is where, from top to bottom."
+  ],
+  "behavior": [
+    "What happens on a tap, when data is missing, and when something is wrong."
+  ]
+}

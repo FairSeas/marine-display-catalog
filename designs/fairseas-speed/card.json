@@ -1,0 +1,49 @@
+{
+  "title": "Speed",
+  "category": "Sailing",
+  "summary": "Boat speed as one very large number with a 15-minute log under it.",
+  "author": "FairSeas",
+  "license": "MIT",
+  "source": "https://github.com/FairSeas/FairSeas/tree/main/displays",
+  "screen": {
+    "width": 480,
+    "height": 480,
+    "shape": "square",
+    "inches": 4
+  },
+  "board": "guition-esp32-4848s040",
+  "pictures": {
+    "normal": "normal.png",
+    "day": "day.png",
+    "night": "night.png"
+  },
+  "simulated": true,
+  "data": [
+    {
+      "label": "Speed over ground",
+      "signalk": "navigation.speedOverGround",
+      "unit": "m/s"
+    },
+    {
+      "label": "Position",
+      "signalk": "navigation.position",
+      "unit": "deg"
+    },
+    {
+      "label": "Satellites",
+      "signalk": "navigation.gnss.satellites",
+      "unit": "count"
+    }
+  ],
+  "layout": [
+    "Speed over ground in the middle, one decimal.",
+    "A thin log line at the bottom with its highest and lowest value.",
+    "A satellite icon with the number of satellites in the top right corner."
+  ],
+  "behavior": [
+    "The line at the bottom shows the last 15 minutes, one sample every 10 seconds, newest at the left, with the highest and lowest value marked.",
+    "A GPS lying still reports small speeds. Compare the position with the one 30 seconds ago and show 0.0 when the boat has moved less than 3 meters.",
+    "Show \"--\" when a value is older than 5 seconds. When no data arrives at all, fade the screen to grey and show a red \"No instrument data\" label.",
+    "Three color sets: Normal (light on near-black), Day (black on white) and Night (dim red on black). Swipe up or down to change."
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "title": "Start-up",
+  "category": "System",
+  "summary": "A line drawing of the boat while the display starts, with the name of the display under it.",
+  "author": "FairSeas",
+  "license": "MIT",
+  "source": "https://github.com/FairSeas/FairSeas/tree/main/displays",
+  "screen": {
+    "width": 480,
+    "height": 480,
+    "shape": "square",
+    "inches": 4
+  },
+  "board": "guition-esp32-4848s040",
+  "pictures": {
+    "normal": "normal.png"
+  },
+  "simulated": false,
+  "data": [
+    {
+      "label": "Display name",
+      "signalk": "a setting on the display",
+      "unit": "text"
+    }
+  ],
+  "layout": [
+    "White line drawing on black, centered.",
+    "The boat name in large letters under the drawing.",
+    "The name of this display, such as Helm-1, small at the bottom."
+  ],
+  "behavior": [
+    "Show it for at least 2.5 seconds and keep it until the network and the first data are ready, so the first screen opens filled in.",
+    "Store the drawing as 4-bit grey: it is small and still has smooth edges.",
+    "Use a drawing of your own boat."
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "title": "Boat attitude",
+  "category": "Sailing",
+  "summary": "Heading, rate of turn, heel and pitch, with a small boat that moves in each gauge.",
+  "author": "FairSeas",
+  "license": "MIT",
+  "source": "https://github.com/FairSeas/FairSeas/tree/main/displays",
+  "screen": {
+    "width": 480,
+    "height": 480,
+    "shape": "square",
+    "inches": 4
+  },
+  "board": "guition-esp32-4848s040",
+  "pictures": {
+    "normal": "normal.png",
+    "day": "day.png",
+    "night": "night.png"
+  },
+  "simulated": true,
+  "data": [
+    {
+      "label": "Magnetic heading",
+      "signalk": "navigation.headingMagnetic",
+      "unit": "rad"
+    },
+    {
+      "label": "Heel and pitch",
+      "signalk": "navigation.attitude",
+      "unit": "rad (roll, pitch)"
+    },
+    {
+      "label": "Rate of turn",
+      "signalk": "navigation.rateOfTurn",
+      "unit": "rad/s"
+    }
+  ],
+  "layout": [
+    "Top: a compass card that turns under a fixed boat seen from above. Heading at the bow, rate of turn under the stern.",
+    "Bottom left: heel, the boat seen from behind.",
+    "Bottom right: pitch, the boat seen from the side.",
+    "Half-circle scales to 15°, with the reading at the masthead."
+  ],
+  "behavior": [
+    "Redraw about 10 times a second while the boat turns, so the card moves smoothly.",
+    "Show \"--\" when a value is older than 5 seconds. When no data arrives at all, fade the screen to grey and show a red \"No instrument data\" label.",
+    "Three color sets: Normal (light on near-black), Day (black on white) and Night (dim red on black). Swipe up or down to change."
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "title": "Screensaver",
+  "category": "System",
+  "summary": "The same drawing, dim and slowly moving, when there is nothing to show.",
+  "author": "FairSeas",
+  "license": "MIT",
+  "source": "https://github.com/FairSeas/FairSeas/tree/main/displays",
+  "screen": {
+    "width": 480,
+    "height": 480,
+    "shape": "square",
+    "inches": 4
+  },
+  "board": "guition-esp32-4848s040",
+  "pictures": {
+    "normal": "normal.png"
+  },
+  "simulated": false,
+  "data": [
+    {
+      "label": "Time since the last data or touch",
+      "signalk": "worked out on the display",
+      "unit": "minutes"
+    }
+  ],
+  "layout": [
+    "The start-up drawing in dim grey on black.",
+    "The name of the screen it covers at the top left, the name of the display at the top right.",
+    "\"tap to wake\" at the bottom."
+  ],
+  "behavior": [
+    "Start after 5 minutes without data for the screen being shown and without a touch.",
+    "Dim the backlight to a third of its setting and move the picture a few pixels every minute to protect the screen.",
+    "The touch that wakes the display does nothing else, so no button is pressed by accident.",
+    "Never cover a screen with an alert, an anchor watch or a running engine. An alert wakes the display."
+  ]
+}

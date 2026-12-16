@@ -1,0 +1,35 @@
+{
+  "title": "Forecast",
+  "category": "Weather",
+  "summary": "The next 15 hours and the next 5 days in one compact table.",
+  "author": "FairSeas",
+  "license": "MIT",
+  "source": "https://github.com/FairSeas/FairSeas/tree/main/displays",
+  "screen": {
+    "width": 480,
+    "height": 480,
+    "shape": "square",
+    "inches": 4
+  },
+  "board": "guition-esp32-4848s040",
+  "pictures": {
+    "normal": "normal.png"
+  },
+  "simulated": false,
+  "data": [
+    {
+      "label": "Forecast",
+      "signalk": "not in Signal K: Open-Meteo forecast and marine services",
+      "unit": "JSON over Wi-Fi"
+    }
+  ],
+  "layout": [
+    "Top card: six columns, three hours apart, with icon, rain chance, temperature, wind and gust.",
+    "Bottom card: one row per day with icon, rain chance, a low-to-high temperature bar, wind and waves.",
+    "Place name beside the title."
+  ],
+  "behavior": [
+    "Fetch new data a few times an hour and keep the last forecast when the internet is gone.",
+    "Turn strong wind amber or red."
+  ]
+}

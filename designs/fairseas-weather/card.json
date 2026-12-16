@@ -1,0 +1,34 @@
+{
+  "title": "Weather now",
+  "category": "Weather",
+  "summary": "Current weather in cards: temperature, wind, rain, visibility, sun and moon.",
+  "author": "FairSeas",
+  "license": "MIT",
+  "source": "https://github.com/FairSeas/FairSeas/tree/main/displays",
+  "screen": {
+    "width": 480,
+    "height": 480,
+    "shape": "square",
+    "inches": 4
+  },
+  "board": "guition-esp32-4848s040",
+  "pictures": {
+    "normal": "normal.png"
+  },
+  "simulated": false,
+  "data": [
+    {
+      "label": "Current weather",
+      "signalk": "not in Signal K: Open-Meteo forecast service",
+      "unit": "JSON over Wi-Fi"
+    }
+  ],
+  "layout": [
+    "A wide card on top: place, time, temperature, conditions, and air pressure with its trend.",
+    "Four smaller cards: wind with a compass, rain, visibility with a color scale, sun and moon."
+  ],
+  "behavior": [
+    "Color the pressure when it falls fast.",
+    "Work out the sun and moon on the display, so they also show without internet."
+  ]
+}

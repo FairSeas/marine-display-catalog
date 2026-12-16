@@ -1,0 +1,60 @@
+{
+  "title": "Autopilot",
+  "category": "Navigation",
+  "summary": "Wind angle with close-hauled sectors, large course buttons and hold-to-tack.",
+  "author": "FairSeas",
+  "license": "MIT",
+  "source": "https://github.com/FairSeas/FairSeas/tree/main/displays",
+  "screen": {
+    "width": 480,
+    "height": 480,
+    "shape": "square",
+    "inches": 4
+  },
+  "board": "guition-esp32-4848s040",
+  "pictures": {
+    "normal": "normal.png",
+    "day": "day.png",
+    "night": "night.png"
+  },
+  "simulated": true,
+  "data": [
+    {
+      "label": "Apparent wind angle",
+      "signalk": "environment.wind.angleApparent",
+      "unit": "rad, + = starboard"
+    },
+    {
+      "label": "True wind angle",
+      "signalk": "environment.wind.angleTrueWater",
+      "unit": "rad, + = starboard"
+    },
+    {
+      "label": "Heading",
+      "signalk": "navigation.headingTrue",
+      "unit": "rad"
+    },
+    {
+      "label": "Pilot state",
+      "signalk": "steering.autopilot.state",
+      "unit": "text"
+    },
+    {
+      "label": "Pilot target",
+      "signalk": "steering.autopilot.target.headingTrue",
+      "unit": "rad"
+    }
+  ],
+  "layout": [
+    "A wind ring with a red port and a green starboard close-hauled sector.",
+    "The wind angle in the middle, colored by side.",
+    "Four large buttons: -10, -1, +1 and +10.",
+    "Tack buttons at the sides. Only the one that makes sense is lit."
+  ],
+  "behavior": [
+    "Tacking needs a one-second hold, so a wet sleeve cannot do it.",
+    "In standby the buttons are dim and do nothing.",
+    "Three color sets: Normal (light on near-black), Day (black on white) and Night (dim red on black). Swipe up or down to change."
+  ],
+  "note": "Layout only. The FairSeas version talks to a simulator and cannot steer a real autopilot. Controlling a real one is a safety matter: a mistake can turn the boat without warning."
+}

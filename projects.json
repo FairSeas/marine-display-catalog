@@ -1,0 +1,6 @@
+[
+  { "name": "Marine-Displays, Boating with the Baileys", "url": "https://github.com/Boatingwiththebaileys/Marine-Displays", "board": "Waveshare ESP32-S3, square and round", "screens": "Gauges, numbers, graphs, compass, wind, AIS, anchor alarm", "data": "Signal K; a separate version reads NMEA 2000", "license": "PolyForm Noncommercial 1.0.0" },
+  { "name": "Marine MFD, HugoJunkers", "url": "https://github.com/HugoJunkers/Marine-MFD-ESP32-4848S040", "board": "Guition ESP32-4848S040", "screens": "Depth, speed, water temperature, heading, wind, autopilot", "data": "NMEA 2000", "license": "See the project's LICENSE file", "caution": "Can send autopilot commands" },
+  { "name": "NMEA2000SampleDisplay, BenPanbo", "url": "https://github.com/BenPanbo/NMEA2000SampleDisplay", "board": "Waveshare 5 inch, 800x480", "screens": "Environment, engine, navigation, chart with AIS", "data": "NMEA 2000", "license": "MIT" },
+  { "name": "Marine_display_esp32, hkymstr", "url": "https://github.com/hkymstr/Marine_display_esp32", "board": "Waveshare 4.3 inch, 800x480", "screens": "Boat page, electrical, engine, temperature", "data": "Signal K or NMEA 2000", "license": "None stated" }
+]

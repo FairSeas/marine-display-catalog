@@ -1,0 +1,39 @@
+{
+  "title": "Sea state and tides",
+  "category": "Weather",
+  "summary": "Waves now and the tide curve for the day, with the next high and low water.",
+  "author": "FairSeas",
+  "license": "MIT",
+  "source": "https://github.com/FairSeas/FairSeas/tree/main/displays",
+  "screen": {
+    "width": 480,
+    "height": 480,
+    "shape": "square",
+    "inches": 4
+  },
+  "board": "guition-esp32-4848s040",
+  "pictures": {
+    "normal": "normal.png"
+  },
+  "simulated": false,
+  "data": [
+    {
+      "label": "Waves",
+      "signalk": "not in Signal K: Open-Meteo marine service",
+      "unit": "JSON over Wi-Fi"
+    },
+    {
+      "label": "Tides",
+      "signalk": "not in Signal K: tide predictions or a sea level model",
+      "unit": "JSON over Wi-Fi"
+    }
+  ],
+  "layout": [
+    "Top card: wave height, a word for the sea state, period, direction and the highest waves ahead.",
+    "Bottom card: tide height now, rising or falling, next high and low water, and the curve with a dot at \"now\"."
+  ],
+  "behavior": [
+    "Say which level the tide heights refer to."
+  ],
+  "note": "Tide heights from a sea level model are not depths below chart datum. Do not add them to charted depths."
+}

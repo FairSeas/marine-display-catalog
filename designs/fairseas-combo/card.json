@@ -1,0 +1,68 @@
+{
+  "title": "Combo",
+  "category": "Sailing",
+  "summary": "Wind, speed and depth on one screen: a wind ring on top and two large numbers below.",
+  "author": "FairSeas",
+  "license": "MIT",
+  "source": "https://github.com/FairSeas/FairSeas/tree/main/displays",
+  "screen": {
+    "width": 480,
+    "height": 480,
+    "shape": "square",
+    "inches": 4
+  },
+  "board": "guition-esp32-4848s040",
+  "pictures": {
+    "normal": "normal.png",
+    "day": "day.png",
+    "night": "night.png"
+  },
+  "simulated": true,
+  "data": [
+    {
+      "label": "Apparent wind angle",
+      "signalk": "environment.wind.angleApparent",
+      "unit": "rad, + = starboard"
+    },
+    {
+      "label": "Apparent wind speed",
+      "signalk": "environment.wind.speedApparent",
+      "unit": "m/s"
+    },
+    {
+      "label": "True wind angle",
+      "signalk": "environment.wind.angleTrueWater",
+      "unit": "rad, + = starboard"
+    },
+    {
+      "label": "True wind speed",
+      "signalk": "environment.wind.speedTrue",
+      "unit": "m/s"
+    },
+    {
+      "label": "Heading",
+      "signalk": "navigation.headingTrue",
+      "unit": "rad"
+    },
+    {
+      "label": "Speed over ground",
+      "signalk": "navigation.speedOverGround",
+      "unit": "m/s"
+    },
+    {
+      "label": "Depth",
+      "signalk": "environment.depth.belowTransducer",
+      "unit": "m"
+    }
+  ],
+  "layout": [
+    "Upper two thirds: the compass ring with the wind speed in the middle and wind marks on the rim.",
+    "Lower third: speed on the left, depth on the right, split by a thin line.",
+    "The small names above the numbers carry the units."
+  ],
+  "behavior": [
+    "A small red bell by the depth shows that the shallow alarm is set.",
+    "Show \"--\" when a value is older than 5 seconds. When no data arrives at all, fade the screen to grey and show a red \"No instrument data\" label.",
+    "Three color sets: Normal (light on near-black), Day (black on white) and Night (dim red on black). Swipe up or down to change."
+  ]
+}

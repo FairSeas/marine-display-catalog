@@ -1,0 +1,55 @@
+{
+  "title": "Engine room",
+  "category": "Engine",
+  "summary": "Engine room climate, motion and up to four temperature probes, with 30-minute graphs.",
+  "author": "FairSeas",
+  "license": "MIT",
+  "source": "https://github.com/FairSeas/FairSeas/tree/main/engine-box",
+  "screen": {
+    "width": 480,
+    "height": 480,
+    "shape": "square",
+    "inches": 4
+  },
+  "board": "guition-esp32-4848s040",
+  "pictures": {
+    "normal": "normal.png",
+    "day": "day.png",
+    "night": "night.png"
+  },
+  "simulated": false,
+  "data": [
+    {
+      "label": "Air temperature",
+      "signalk": "environment.inside.engineRoom.temperature",
+      "unit": "K"
+    },
+    {
+      "label": "Humidity",
+      "signalk": "environment.inside.engineRoom.relativeHumidity",
+      "unit": "ratio 0 to 1"
+    },
+    {
+      "label": "Motion (own path, not standard)",
+      "signalk": "environment.inside.engineRoom.motion",
+      "unit": "1 = motion now"
+    },
+    {
+      "label": "Probes (own path, not standard)",
+      "signalk": "environment.inside.engineRoom.probes.\u003cid\u003e.temperature",
+      "unit": "K"
+    }
+  ],
+  "layout": [
+    "Temperature and humidity on top, each with its graph of the last 30 minutes.",
+    "Motion on one line with a small bar for each time something moved.",
+    "A row of up to four probe tiles at the bottom, each with its tag number and temperature.",
+    "Thin lines between the sections instead of boxes."
+  ],
+  "behavior": [
+    "An engine icon in the corner is green while the sensor box reports and grey when it does not.",
+    "The sensor box keeps the history, so the graph is complete even on a display that was just switched on.",
+    "With more than one box, tap the title to switch between them.",
+    "Three color sets: Normal (light on near-black), Day (black on white) and Night (dim red on black). Swipe up or down to change."
+  ]
+}

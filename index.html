@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Marine Display Catalog</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Open screen designs for small homemade boat displays, with pictures, data and a prompt to make your own version.">
+<style>
+:root{--bg:#f4f6f8;--panel:#fff;--tx:#14202e;--mut:#566579;--line:#d7dee6;--acc:#0b5ec4;--acctx:#fff;--warn:#8a4b00;--warnbg:#fff3dc}
+@media (prefers-color-scheme:dark){:root{--bg:#0b111c;--panel:#131b29;--tx:#f2f6fb;--mut:#9fb0c5;--line:#263246;--acc:#5cb8ff;--acctx:#06121f;--warn:#ffd08a;--warnbg:#2c2413}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+main,header,footer{max-width:1120px;margin:0 auto;padding:0 20px}
+header{padding-top:36px}
+h1{font-size:30px;line-height:1.2;margin:0 0 8px}
+h2{font-size:22px;margin:40px 0 12px}
+h3{font-size:17px;margin:24px 0 6px}
+p{margin:0 0 12px;max-width:70ch}
+a{color:var(--acc)}
+.mut{color:var(--mut)}
+button,select,input{font:inherit;color:inherit;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:7px 13px;min-height:40px}
+button{cursor:pointer}
+button[aria-pressed=true],button.main{background:var(--acc);color:var(--acctx);border-color:var(--acc)}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0}
+.bar input{flex:1 1 200px;min-width:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:18px;list-style:none;margin:0;padding:0}
+.card{display:block;height:100%;background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden;color:inherit;text-decoration:none}
+.card:hover{border-color:var(--acc)}
+.card img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:contain;background:#000}
+.card div{padding:12px 14px 14px}
+.card b{display:block;font-size:17px}
+.card span{font-size:14px;color:var(--mut)}
+.detail{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:32px;margin-top:16px}
+.detail>div:first-child img{width:100%;height:auto;border-radius:12px;border:1px solid var(--line);display:block}
+@media (max-width:760px){.detail{grid-template-columns:minmax(0,1fr)}}
+ul{margin:0 0 12px;padding-left:20px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:8px 12px 8px 0;border-bottom:1px solid var(--line);vertical-align:top}
+code{font:13px/1.5 ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
+.note{background:var(--warnbg);color:var(--warn);border-radius:8px;padding:10px 14px;margin:16px 0}
+textarea{width:100%;height:320px;font:13px/1.5 ui-monospace,Consolas,monospace;color:inherit;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px;margin:12px 0}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.opts label{font-size:14px;color:var(--mut)}
+.opts select{display:block;width:100%;margin-top:4px;color:var(--tx)}
+footer{margin-top:56px;padding-bottom:40px;border-top:1px solid var(--line);padding-top:18px;font-size:14px;color:var(--mut)}
+</style>
+</head>
+<body>
+<header id="top"></header>
+<main id="app"><p>Loading designs…</p></main>
+<footer>
+  <p>Hobby designs with no warranty. Use your boat's own instruments for navigation and engine monitoring.</p>
+  <p><a href="https://github.com/FairSeas/marine-display-catalog">Catalog on GitHub</a> · <a href="https://github.com/FairSeas/marine-display-catalog/blob/main/CONTRIBUTING.md">Add your design</a> · <a href="https://github.com/FairSeas">FairSeas</a></p>
+</footer>
+<script>
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const link=u=>/^https:\/\//.test(u||'')?esc(u):'#';
+const get=async u=>{const r=await fetch(u);if(!r.ok)throw new Error(u+': '+r.status);return r.json()};
+const LOOK={normal:'Normal',day:'Day',night:'Night'};
+const SOURCES={
+  signalk:'Signal K server on the boat network (WebSocket at ws://<server>:3000/signalk/v1/stream). Subscribe only to the paths below',
+  n2k:'NMEA 2000, listen-only, through a CAN transceiver. Choose the matching PGNs for the values below and never transmit',
+  nmea0183:'NMEA 0183 sentences over Wi-Fi (UDP or TCP) from a gateway. Choose the matching sentences for the values below'};
+const KITS={any:'Suggest a graphics library that suits the board',lvgl:'LVGL',gfx:'Arduino_GFX, drawing to an off-screen canvas',web:'A web page in plain HTML, CSS and JavaScript'};
+let DESIGNS=[],BOARDS=[],PROJECTS=[],cat='All',q='',look='normal',missing=0;
+
+const pic=(d,l)=>`designs/${d.id}/${d.pictures[l]||d.pictures.normal}`;
+function gallery(){
+  document.title='Marine Display Catalog';
+  $('#top').innerHTML=`<h1>Marine Display Catalog</h1><p>Open screen designs for small homemade boat displays. Pick one, copy its prompt into Claude, ChatGPT or another assistant, and make your own version.</p>`;
+  const cats=['All',...new Set(DESIGNS.map(d=>d.category))];
+  $('#app').innerHTML=`
+  <div class="bar" role="group" aria-label="Category">${cats.map(c=>`<button data-cat="${esc(c)}" aria-pressed="${c===cat}">${esc(c)}</button>`).join('')}
+    <input id="q" type="search" aria-label="Search designs" placeholder="Search, for example heel or tide" value="${esc(q)}"></div>
+  <div class="bar" role="group" aria-label="Colors">${Object.keys(LOOK).map(l=>`<button data-look="${l}" aria-pressed="${l===look}">${LOOK[l]}</button>`).join('')}</div>
+  <ul class="grid" id="grid"></ul>
+  <p class="mut" id="none" role="status"></p>
+  <h2>How to use a design</h2>
+  <ul><li>Open a design and choose your board and where your data comes from.</li><li>Copy the prompt, add your own wishes and paste it into your assistant together with the picture.</li><li>Test with simulated data before you use it on the boat.</li></ul>
+  <h2>Other projects</h2>
+  <p>Made by others and only linked here. Check each project's license before copying anything.</p>
+  <div class="scroll"><table><thead><tr><th>Project</th><th>Screens</th><th>Data</th><th>License</th></tr></thead><tbody>${PROJECTS.map(p=>`<tr><td><a href="${link(p.url)}">${esc(p.name)}</a><br><span class="mut">${esc(p.board)}</span></td><td>${esc(p.screens)}${p.caution?`<br><b>${esc(p.caution)}</b>`:''}</td><td>${esc(p.data)}</td><td>${esc(p.license)}</td></tr>`).join('')}</tbody></table></div>
+  ${missing?`<p class="note">${missing} design${missing>1?'s':''} could not be loaded.</p>`:''}`;
+  grid();
+}
+function grid(){
+  const w=q.trim().toLowerCase();
+  const l=DESIGNS.filter(d=>(cat==='All'||d.category===cat)&&(!w||JSON.stringify([d.title,d.summary,d.category,d.author,d.data,d.layout]).toLowerCase().includes(w)));
+  $('#grid').innerHTML=l.map(d=>`<li><a class="card" href="#${esc(d.id)}"><img loading="lazy" src="${esc(pic(d,look))}" width="480" height="480" alt="${esc(d.title)} screen"><div><b>${esc(d.title)}</b><span>${esc(d.summary)}</span></div></a></li>`).join('');
+  $('#none').textContent=l.length?'':'No designs match. Try another word or category.';
+}
+function prompt(d){
+  const b=BOARDS.find(x=>x.id===$('#board').value)||{},same=b.width===d.screen.width&&b.height===d.screen.height;
+  const size=b.width?`${b.name}, ${b.width}x${b.height} pixels, ${b.shape}`:'<your board, with its size in pixels>';
+  const list=a=>a.map(x=>'- '+x).join('\n');
+  return `Help me build a boat display screen: "${d.title}".
+
+${d.summary}
+
+The design is from the Marine Display Catalog (by ${d.author}, license ${d.license}): ${d.source}
+I am attaching a picture of it. Match the picture where this text leaves something open.
+
+MY HARDWARE
+- Display: ${size}
+- Graphics: ${KITS[$('#kit').value]}
+- Data source: ${SOURCES[$('#src').value]}
+${same?'':`- The original is ${d.screen.width}x${d.screen.height}, ${d.screen.shape}. Rearrange it for my display; keep the main number the largest.\n`}
+LAYOUT
+${list(d.layout)}
+
+BEHAVIOR
+${list(d.behavior)}
+
+DATA (names and units as in Signal K; convert the units for showing)
+${d.data.map(x=>`- ${x.label}: ${x.signalk} [${x.unit}]`).join('\n')}
+${d.note?`\nIMPORTANT\n- ${d.note}\n`:''}
+RULES
+- Only read from the boat. Never send anything to the NMEA 2000 network, the autopilot or the engines.
+- Missing or old data must be clearly visible. Never keep showing an old value as if it were current.
+- Do not put Wi-Fi names or passwords in the code.
+- Include a simulation mode with made-up data, clearly marked on the screen.
+
+Ask me about anything that is unclear, then start with a version that runs on simulated data.`;
+}
+function detail(d){
+  document.title=d.title+' · Marine Display Catalog';
+  if(!d.pictures[look])look='normal';
+  const ls=Object.keys(LOOK).filter(l=>d.pictures[l]);
+  $('#top').innerHTML=`<p><a href="#">← All designs</a></p><h1 tabindex="-1">${esc(d.title)}</h1><p>${esc(d.summary)}</p>`;
+  const bd=BOARDS.find(b=>b.id===d.board);
+  $('#app').innerHTML=`<div class="detail"><div>
+    <img id="big" src="${esc(pic(d,look))}" width="480" height="480" alt="${esc(d.title)} screen">
+    ${ls.length>1?`<div class="bar" role="group" aria-label="Colors">${ls.map(l=>`<button data-look="${l}" aria-pressed="${l===look}">${LOOK[l]}</button>`).join('')}</div>`:'<br>'}
+    <p class="mut">${d.simulated?'Simulated boat data. ':''}By <a href="${link(d.source)}">${esc(d.author)}</a>, license ${esc(d.license)}. Made for ${bd&&bd.page?`<a href="${link(bd.page)}">${esc(bd.name)}</a>`:esc(bd?bd.name:d.board)}, ${d.screen.width}x${d.screen.height}.</p>
+  </div><div>
+    ${d.note?`<p class="note">${esc(d.note)}</p>`:''}
+    <h3>Layout</h3><ul>${d.layout.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
+    <h3>Behavior</h3><ul>${d.behavior.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
+    <h3>Data</h3><div class="scroll"><table><thead><tr><th>Value</th><th>Signal K</th><th>Unit</th></tr></thead><tbody>${d.data.map(x=>`<tr><td>${esc(x.label)}</td><td><code>${esc(x.signalk)}</code></td><td>${esc(x.unit)}</td></tr>`).join('')}</tbody></table></div>
+  </div></div>
+  <h2>Make your own version</h2>
+  <div class="opts"><label>Display<select id="board">${BOARDS.map(b=>`<option value="${esc(b.id)}"${b.id===d.board?' selected':''}>${esc(b.name)}</option>`).join('')}</select></label>
+  <label>Data source<select id="src"><option value="signalk">Signal K</option><option value="n2k">NMEA 2000</option><option value="nmea0183">NMEA 0183 over Wi-Fi</option></select></label>
+  <label>Graphics<select id="kit"><option value="any">Let the assistant suggest</option><option value="lvgl">LVGL</option><option value="gfx">Arduino_GFX</option><option value="web">Web page</option></select></label></div>
+  <textarea id="prompt" aria-label="Prompt" spellcheck="false"></textarea>
+  <div class="bar"><button class="main" id="copy">Copy prompt</button><a href="${esc(pic(d,look))}" download="${esc(d.id)}.png" id="dl" style="align-self:center">Save the picture</a><span id="said" role="status" style="align-self:center"></span></div>`;
+  const up=()=>{$('#prompt').value=prompt(d)};up();
+  ['board','src','kit'].forEach(i=>$('#'+i).onchange=up);
+  $('#copy').onclick=async()=>{const t=$('#prompt');try{await navigator.clipboard.writeText(t.value);$('#said').textContent='Copied'}catch(e){t.focus();t.select();$('#said').textContent='Press Ctrl+C or Cmd+C to copy'}};
+}
+function route(){const id=decodeURIComponent(location.hash.slice(1)),d=DESIGNS.find(x=>x.id===id);if(d){detail(d);scrollTo(0,0);$('h1').focus({preventScroll:true})}else gallery()}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.cat){cat=b.dataset.cat;document.querySelectorAll('[data-cat]').forEach(x=>x.setAttribute('aria-pressed',x===b));grid()}
+  if(b.dataset.look){look=b.dataset.look;document.querySelectorAll('[data-look]').forEach(x=>x.setAttribute('aria-pressed',x===b));
+    const d=DESIGNS.find(x=>x.id===decodeURIComponent(location.hash.slice(1)));if(d){$('#big').src=pic(d,look);$('#dl').href=pic(d,look)}else grid()}});
+document.addEventListener('input',e=>{if(e.target.id==='q'){q=e.target.value;grid()}});
+addEventListener('hashchange',route);
+(async()=>{try{
+  const [ids,b,p]=await Promise.all([get('designs/index.json'),get('boards/boards.json'),get('projects.json')]);BOARDS=b;PROJECTS=p;
+  const r=await Promise.allSettled(ids.map(async id=>({id,...await get(`designs/${id}/card.json`)})));
+  DESIGNS=r.filter(x=>x.status==='fulfilled').map(x=>x.value);missing=r.length-DESIGNS.length;route();
+}catch(e){$('#app').innerHTML='<p class="note">The catalog could not be loaded. Check your connection and reload the page.</p>'}})();
+</script>
+</body>
+</html>

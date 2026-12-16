@@ -1,0 +1,8 @@
+[
+  { "id": "guition-esp32-4848s040", "name": "Guition ESP32-4848S040 (4 inch)", "width": 480, "height": 480, "shape": "square", "page": "https://github.com/FairSeas/marine-display-catalog/blob/main/boards/guition-esp32-4848s040.md" },
+  { "id": "square-480", "name": "Another 4 inch square display", "width": 480, "height": 480, "shape": "square" },
+  { "id": "round-480", "name": "Round display", "width": 480, "height": 480, "shape": "round" },
+  { "id": "wide-800x480", "name": "Wide display, 4.3 to 7 inch", "width": 800, "height": 480, "shape": "wide" },
+  { "id": "tablet", "name": "Tablet or laptop", "width": 1280, "height": 800, "shape": "wide" },
+  { "id": "other", "name": "Something else" }
+]

@@ -1,0 +1,72 @@
+{
+  "title": "Anchor watch",
+  "category": "Navigation",
+  "summary": "The anchor, the alarm circle and the boat swinging inside it, with rode, scope and depth below.",
+  "author": "FairSeas",
+  "license": "MIT",
+  "source": "https://github.com/FairSeas/FairSeas/tree/main/displays",
+  "screen": {
+    "width": 480,
+    "height": 480,
+    "shape": "square",
+    "inches": 4
+  },
+  "board": "guition-esp32-4848s040",
+  "pictures": {
+    "normal": "normal.png",
+    "day": "day.png",
+    "night": "night.png"
+  },
+  "simulated": true,
+  "data": [
+    {
+      "label": "Position",
+      "signalk": "navigation.position",
+      "unit": "deg"
+    },
+    {
+      "label": "Heading",
+      "signalk": "navigation.headingTrue",
+      "unit": "rad"
+    },
+    {
+      "label": "Speed over ground",
+      "signalk": "navigation.speedOverGround",
+      "unit": "m/s"
+    },
+    {
+      "label": "Speed through water",
+      "signalk": "navigation.speedThroughWater",
+      "unit": "m/s"
+    },
+    {
+      "label": "Depth",
+      "signalk": "environment.depth.belowTransducer",
+      "unit": "m"
+    },
+    {
+      "label": "True wind speed",
+      "signalk": "environment.wind.speedTrue",
+      "unit": "m/s"
+    },
+    {
+      "label": "True wind angle",
+      "signalk": "environment.wind.angleTrueWater",
+      "unit": "rad, + = starboard"
+    }
+  ],
+  "layout": [
+    "A dashed red circle for the alarm radius with the anchor in the middle.",
+    "The boat drawn to its heading, its recent track and a line to the anchor with the distance.",
+    "Arrows on the rim for wind and current, each with its speed.",
+    "Bottom row: rode length, scope and depth."
+  ],
+  "behavior": [
+    "Hold the anchor icon for one second to drop or raise the anchor.",
+    "Alarm when the boat is outside the circle for 5 seconds in a row. Clear it after 10 seconds back inside.",
+    "Alarm too when the GPS position is lost for 15 seconds, because the watch can no longer see the boat.",
+    "Keep the anchor position through a restart.",
+    "Three color sets: Normal (light on near-black), Day (black on white) and Night (dim red on black). Swipe up or down to change."
+  ],
+  "note": "A homemade anchor alarm is an extra, not a replacement for an anchor watch. Test it with a simulated drag first."
+}

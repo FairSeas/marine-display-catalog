@@ -1,0 +1,51 @@
+{
+  "title": "Engines",
+  "category": "Engine",
+  "summary": "Two engines side by side: rpm, coolant temperature and vibration, calm until something needs attention.",
+  "author": "FairSeas",
+  "license": "MIT",
+  "source": "https://github.com/FairSeas/FairSeas/tree/main/displays",
+  "screen": {
+    "width": 480,
+    "height": 480,
+    "shape": "square",
+    "inches": 4
+  },
+  "board": "guition-esp32-4848s040",
+  "pictures": {
+    "normal": "normal.png",
+    "day": "day.png",
+    "night": "night.png"
+  },
+  "simulated": true,
+  "data": [
+    {
+      "label": "Engine speed",
+      "signalk": "propulsion.port.revolutions, propulsion.starboard.revolutions",
+      "unit": "Hz"
+    },
+    {
+      "label": "Coolant temperature",
+      "signalk": "propulsion.port.coolantTemperature, propulsion.starboard.coolantTemperature",
+      "unit": "K"
+    },
+    {
+      "label": "Vibration (own path, not standard)",
+      "signalk": "propulsion.port.vibration.rms, propulsion.starboard.vibration.rms",
+      "unit": "m/s2"
+    }
+  ],
+  "layout": [
+    "One gauge per engine, named PORT and STBD.",
+    "Rpm as the number and as an arc over the top, with a tick every 1000 rpm.",
+    "Coolant in °C under the number and as a dot on a second arc below: cold blue, normal teal, hot red.",
+    "One status line at the bottom, such as \"All normal\"."
+  ],
+  "behavior": [
+    "Everything is teal while normal. A warning turns only that engine amber, an alarm turns it red.",
+    "Tap an engine for a detail page.",
+    "Show \"Off\" only when the engine reports 0 rpm. Missing data must show \"--\", never look like a stopped engine.",
+    "Three color sets: Normal (light on near-black), Day (black on white) and Night (dim red on black). Swipe up or down to change."
+  ],
+  "note": "Read engine data only. Keep the original engine panel and its alarms."
+}
