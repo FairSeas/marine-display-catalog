@@ -178,7 +178,7 @@ function detail(d){
   <div class="bar"><button class="main" id="copy">Copy prompt</button><a href="${esc(pic(d,look))}" download="${esc(d.id)}.png" id="dl" style="align-self:center">Save the picture</a><span id="said" role="status" style="align-self:center"></span></div>`;
   const up=()=>{$('#prompt').value=prompt(d);$('#need').innerHTML=need($('#kit').value==='web'||['tablet','phone'].includes($('#board').value))};up();
   ['board','src','kit'].forEach(i=>$('#'+i).onchange=up);
-  $('#copy').onclick=async()=>{const t=$('#prompt');try{await navigator.clipboard.writeText(t.value);$('#said').textContent='Copied'}catch(e){t.focus();t.select();$('#said').textContent='Press Ctrl+C or Cmd+C to copy'}};
+  $('#copy').onclick=async()=>{const t=$('#prompt');let ok=false;try{await navigator.clipboard.writeText(t.value);ok=true}catch(e){t.focus();t.select();t.setSelectionRange(0,t.value.length);try{ok=document.execCommand('copy')}catch(e){}}$('#said').textContent=ok?'Copied':'Text selected. Press Ctrl+C or Cmd+C to copy'};
 }
 function route(){const id=decodeURIComponent(location.hash.slice(1)),d=DESIGNS.find(x=>x.id===id);if(d){detail(d);scrollTo(0,0);$('h1').focus({preventScroll:true})}else gallery()}
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
