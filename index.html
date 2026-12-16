@@ -11,7 +11,9 @@
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
 main,header,footer{max-width:1120px;margin:0 auto;padding:0 20px}
-header{padding-top:36px}
+header{padding-top:16px}
+nav{max-width:1120px;margin:0 auto;padding:20px 20px 0;display:flex;flex-wrap:wrap;gap:4px 20px}
+nav a{padding:6px 0}
 h1{font-size:30px;line-height:1.2;margin:0 0 8px}
 h2{font-size:22px;margin:40px 0 12px}
 h3{font-size:17px;margin:24px 0 6px}
@@ -41,6 +43,8 @@ th,td{text-align:left;padding:8px 12px 8px 0;border-bottom:1px solid var(--line)
 code{font:13px/1.5 ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
 .note{background:var(--warnbg);color:var(--warn);border-radius:8px;padding:10px 14px;margin:16px 0}
 textarea{width:100%;height:320px;font:13px/1.5 ui-monospace,Consolas,monospace;color:inherit;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px;margin:12px 0}
+details{margin:16px 0}
+summary{cursor:pointer;font-weight:600;padding:8px 0}
 .opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
 .opts label{font-size:14px;color:var(--mut)}
 .opts select{display:block;width:100%;margin-top:4px;color:var(--tx)}
@@ -48,6 +52,7 @@ footer{margin-top:56px;padding-bottom:40px;border-top:1px solid var(--line);padd
 </style>
 </head>
 <body>
+<nav aria-label="Main"><a href="https://github.com/FairSeas">Home</a><a href="#" id="all" hidden>All designs</a></nav>
 <header id="top"></header>
 <main id="app"><p>Loading designs…</p></main>
 <footer>
@@ -65,11 +70,23 @@ const SOURCES={
   n2k:'NMEA 2000, listen-only, through a CAN transceiver. Choose the matching PGNs for the values below and never transmit',
   nmea0183:'NMEA 0183 sentences over Wi-Fi (UDP or TCP) from a gateway. Choose the matching sentences for the values below'};
 const KITS={any:'Suggest a graphics library that suits the board',lvgl:'LVGL',gfx:'Arduino_GFX, drawing to an off-screen canvas',web:'A web page in plain HTML, CSS and JavaScript'};
+// what people need before they start: [name, link, why]
+const NEED={
+  ai:['An AI assistant that accepts pictures','','<a href="https://claude.ai/">Claude</a>, <a href="https://chatgpt.com/">ChatGPT</a> or similar. The browser version is enough.'],
+  pc:['A Windows, Mac or Linux computer','','To build the program and send it to the display.'],
+  usb:['The display and a USB data cable','','Some cables only carry power.'],
+  ide:['Arduino IDE','https://www.arduino.cc/en/software','Free. Builds the program and sends it to the display.'],
+  core:['ESP32 support for Arduino','https://docs.espressif.com/projects/arduino-esp32/en/latest/installing.html','In Arduino IDE, open Boards Manager and install "esp32" by Espressif Systems, version 3.x.'],
+  lib:['Arduino libraries','https://docs.arduino.cc/software/ide-v2/tutorials/ide-v2-installing-a-library/','Install the ones your assistant names in Library Manager. FairSeas uses <a href="https://github.com/moononournation/Arduino_GFX">GFX Library for Arduino</a>, <a href="https://github.com/olikraus/u8g2">U8g2</a> and <a href="https://arduinojson.org/">ArduinoJson</a>.'],
+  data:['Boat data, later','','Such as a <a href="https://signalk.org/installation/">Signal K server</a> or an NMEA 0183 Wi-Fi gateway. You can start with simulated data.'],
+  web:['A web browser','','Runs the screen on a computer, tablet or phone. To use it on the boat, put the page on a small web server.']};
+const need=web=>`<ul>${(web?['ai','web','data']:['usb','pc','ai','ide','core','lib','data']).map(k=>NEED[k]).map(([n,u,w])=>`<li><b>${u?`<a href="${u}">${n}</a>`:n}.</b> ${w}</li>`).join('')}</ul>
+  ${web?'':`<p>Optional: a coding assistant such as <a href="https://claude.com/product/claude-code">Claude Code</a> can edit the files, build the program and fix errors for you. If the computer doesn't find the display with a good cable, it may need a USB driver. The Guition display uses the <a href="https://www.wch-ic.com/downloads/CH341SER_EXE.html">CH340 driver (Windows)</a>.</p>`}`;
 let DESIGNS=[],BOARDS=[],PROJECTS=[],cat='All',q='',look='normal',missing=0;
 
 const pic=(d,l)=>`designs/${d.id}/${d.pictures[l]||d.pictures.normal}`;
 function gallery(){
-  document.title='Marine Display Catalog';
+  document.title='Marine Display Catalog';$('#all').hidden=true;
   $('#top').innerHTML=`<h1>Marine Display Catalog</h1><p>Open screen designs for small homemade boat displays. Pick one, copy its prompt into Claude, ChatGPT or another assistant, and make your own version.</p><p><b>A supplement, not a replacement.</b> These displays are meant to add redundancy, a better view and more fun sailing. They are not intended to replace your boat's primary instruments, and should only listen to the boat's data, never interfere with it.</p>`;
   const cats=['All',...new Set(DESIGNS.map(d=>d.category))];
   $('#app').innerHTML=`
@@ -78,8 +95,11 @@ function gallery(){
   <div class="bar" role="group" aria-label="Colors">${Object.keys(LOOK).map(l=>`<button data-look="${l}" aria-pressed="${l===look}">${LOOK[l]}</button>`).join('')}</div>
   <ul class="grid" id="grid"></ul>
   <p class="mut" id="none" role="status"></p>
+  <h2>What you need</h2>
+  <p>For a small ESP32 touch display. A design can also be made as a web page, which needs no Arduino tools.</p>
+  ${need(false)}
   <h2>How to use a design</h2>
-  <ul><li>Open a design and choose your board and where your data comes from.</li><li>Copy the prompt, add your own wishes and paste it into your assistant together with the picture.</li><li>Test with simulated data before you use it on the boat.</li></ul>
+  <ul><li>Open a design and choose your board and where your data comes from.</li><li>Copy the prompt, add your own wishes and paste it into your assistant together with the picture.</li><li>Put the code in Arduino IDE, connect the display with USB and press Upload. The first build can take a long time, up to half an hour on a slow computer. If you get an error, paste it into your assistant.</li><li>Test with simulated data before you use it on the boat.</li></ul>
   <h2>Other projects</h2>
   <p>Made by others and only linked here. Check each project's license before copying anything.</p>
   <div class="scroll"><table><thead><tr><th>Project</th><th>Screens</th><th>Data</th><th>License</th></tr></thead><tbody>${PROJECTS.map(p=>`<tr><td><a href="${link(p.url)}">${esc(p.name)}</a><br><span class="mut">${esc(p.board)}</span></td><td>${esc(p.screens)}${p.caution?`<br><b>${esc(p.caution)}</b>`:''}</td><td>${esc(p.data)}</td><td>${esc(p.license)}</td></tr>`).join('')}</tbody></table></div>
@@ -126,14 +146,15 @@ RULES
 - Missing or old data must be clearly visible. Never keep showing an old value as if it were current.
 - Do not put Wi-Fi names or passwords in the code.
 - Include a simulation mode with made-up data, clearly marked on the screen.
+- I may be new to this. List the software and libraries I need, with versions, and explain step by step how to install, build and run it.
 
 Ask me about anything that is unclear, then start with a version that runs on simulated data.`;
 }
 function detail(d){
-  document.title=d.title+' · Marine Display Catalog';
+  $('#all').hidden=false;document.title=d.title+' · Marine Display Catalog';
   if(!d.pictures[look])look='normal';
   const ls=Object.keys(LOOK).filter(l=>d.pictures[l]);
-  $('#top').innerHTML=`<p><a href="#">← All designs</a></p><h1 tabindex="-1">${esc(d.title)}</h1><p>${esc(d.summary)}</p>`;
+  $('#top').innerHTML=`<h1 tabindex="-1">${esc(d.title)}</h1><p>${esc(d.summary)}</p>`;
   const bd=BOARDS.find(b=>b.id===d.board);
   $('#app').innerHTML=`<div class="detail"><div>
     <img id="big" src="${esc(pic(d,look))}" width="480" height="480" alt="${esc(d.title)} screen">
@@ -150,9 +171,10 @@ function detail(d){
   <div class="opts"><label>Display<select id="board">${BOARDS.map(b=>`<option value="${esc(b.id)}"${b.id===d.board?' selected':''}>${esc(b.name)}</option>`).join('')}</select></label>
   <label>Data source<select id="src"><option value="signalk">Signal K</option><option value="n2k">NMEA 2000</option><option value="nmea0183">NMEA 0183 over Wi-Fi</option></select></label>
   <label>Graphics<select id="kit"><option value="any">Let the assistant suggest</option><option value="lvgl">LVGL</option><option value="gfx">Arduino_GFX</option><option value="web">Web page</option></select></label></div>
+  <details><summary>What you need</summary><div id="need"></div></details>
   <textarea id="prompt" aria-label="Prompt" spellcheck="false"></textarea>
   <div class="bar"><button class="main" id="copy">Copy prompt</button><a href="${esc(pic(d,look))}" download="${esc(d.id)}.png" id="dl" style="align-self:center">Save the picture</a><span id="said" role="status" style="align-self:center"></span></div>`;
-  const up=()=>{$('#prompt').value=prompt(d)};up();
+  const up=()=>{$('#prompt').value=prompt(d);$('#need').innerHTML=need($('#kit').value==='web'||['tablet','phone'].includes($('#board').value))};up();
   ['board','src','kit'].forEach(i=>$('#'+i).onchange=up);
   $('#copy').onclick=async()=>{const t=$('#prompt');try{await navigator.clipboard.writeText(t.value);$('#said').textContent='Copied'}catch(e){t.focus();t.select();$('#said').textContent='Press Ctrl+C or Cmd+C to copy'}};
 }

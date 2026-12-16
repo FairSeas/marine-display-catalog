@@ -16,6 +16,13 @@ it needs, and a prompt you can paste into Claude, ChatGPT or another assistant t
 The catalog starts with seventeen designs from [FairSeas](https://github.com/FairSeas/FairSeas). More are welcome:
 [add your design](CONTRIBUTING.md).
 
+## What you need
+
+For a small ESP32 touch display: the display, a USB data cable, a computer with the free
+[Arduino IDE](https://www.arduino.cc/en/software), and an AI assistant that accepts pictures. The
+[catalog page](https://fairseas.github.io/marine-display-catalog/) has the full list, and the
+[board page](boards/guition-esp32-4848s040.md) has the versions that were tested.
+
 ## What is here
 
 | Folder or file | What it is |

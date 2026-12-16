@@ -11,6 +11,20 @@ A 4" square touch display with the computer built in. FairSeas uses it for all i
 | Power | 5 V |
 | NMEA 2000 | Not built in. Needs a CAN transceiver, or get the data over Wi-Fi |
 
+## What you need
+
+| Tool | Tested version | Why |
+|---|---|---|
+| [Arduino IDE](https://www.arduino.cc/en/software) | 1.8.19 | Builds the program and sends it to the display. The current 2.x should work too, but is not tested here |
+| [ESP32 support](https://docs.espressif.com/projects/arduino-esp32/en/latest/installing.html) | 3.3.12 | "esp32" by Espressif Systems, in Boards Manager |
+| [GFX Library for Arduino](https://github.com/moononournation/Arduino_GFX) | 1.6.9 | Drives the screen |
+| [U8g2](https://github.com/olikraus/u8g2) | 2.36.19 | Fonts |
+| [ArduinoJson](https://arduinojson.org/) | 7.4.3 | Reads Signal K data |
+| [CH340 driver](https://www.wch-ic.com/downloads/CH341SER_EXE.html) | | Only if the computer doesn't find the display with a good USB data cable. This link is for Windows |
+
+[How to install a library](https://docs.arduino.cc/software/ide-v2/tutorials/ide-v2-installing-a-library/). The first build can
+take up to half an hour on a slow computer. Later builds are much faster.
+
 ## Arduino settings that work
 
 | Setting | Value |
