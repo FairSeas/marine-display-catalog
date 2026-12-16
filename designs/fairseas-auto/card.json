@@ -50,6 +50,7 @@
     "A wind ring with a red port and a green starboard close-hauled sector.",
     "The wind angle in the middle, colored by side.",
     "Four large buttons: -10, -1, +1 and +10.",
+    "A ship's wheel icon in the top right corner: green while the pilot steers, grey in standby.",
     "Tack buttons at the sides. Only the one that makes sense is lit."
   ],
   "behavior": [

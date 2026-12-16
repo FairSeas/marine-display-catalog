@@ -49,7 +49,8 @@
   "layout": [
     "Upper half: latitude and longitude in degrees and decimal minutes, lined up under each other.",
     "Lower half: three columns with true wind speed, speed and depth.",
-    "A satellite icon with the number of satellites in the top right corner."
+    "A satellite icon with the number of satellites in the top right corner.",
+    "A small red bell by the depth shows that the shallow alarm is set."
   ],
   "behavior": [
     "Show three decimals of a minute (about 2 meters).",

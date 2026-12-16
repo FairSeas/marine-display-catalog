@@ -1,5 +1,12 @@
 [
-  { "id": "guition-esp32-4848s040", "name": "Guition ESP32-4848S040 (4 inch)", "width": 480, "height": 480, "shape": "square", "page": "https://github.com/FairSeas/marine-display-catalog/blob/main/boards/guition-esp32-4848s040.md" },
+  { "id": "guition-esp32-4848s040", "name": "Guition ESP32-4848S040 (4 inch)", "width": 480, "height": 480, "shape": "square", "page": "https://github.com/FairSeas/marine-display-catalog/blob/main/boards/guition-esp32-4848s040.md",
+    "notes": [
+      "ESP32-S3 with 16 MB flash and PSRAM. Arduino: board ESP32S3 Dev Module, flash size 16MB, partition scheme 16M Flash (3MB APP / 9.9MB FATFS), PSRAM set to OPI PSRAM, USB CDC On Boot disabled",
+      "Screen: ST7701. The pins and timing are in GFX Library for Arduino, device definition ESP32_4848S040_86BOX_GUITION. Backlight: GPIO 38",
+      "Touch: GT911 on I2C, SDA GPIO 19, SCL GPIO 45, address 0x5D (some 0x14). The interrupt and reset pins are not used",
+      "Draw to a canvas in PSRAM and copy only the strips that changed",
+      "Arduino sketch: put your own struct types in a separate .h file, or it may not compile"
+    ] },
   { "id": "square-480", "name": "Another 4 inch square display", "width": 480, "height": 480, "shape": "square" },
   { "id": "round-480", "name": "Round display", "width": 480, "height": 480, "shape": "round" },
   { "id": "wide-800x480", "name": "Wide display, 4.3 to 7 inch", "width": 800, "height": 480, "shape": "wide" },

@@ -40,7 +40,8 @@
     "One gauge per engine, named PORT and STBD.",
     "Rpm as the number and as an arc over the top, with a tick every 1000 rpm.",
     "Coolant in °C under the number and as a dot on a second arc below: cold blue, normal teal, hot red.",
-    "One status line at the bottom, such as \"All normal\"."
+    "One status line at the bottom, such as \"All normal\".",
+    "An engine icon in the top right corner: green while the engines report, grey when they do not."
   ],
   "behavior": [
     "Everything is teal while normal. A warning turns only that engine amber, an alarm turns it red.",

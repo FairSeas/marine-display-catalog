@@ -107,12 +107,16 @@ MY HARDWARE
 - Display: ${size}
 - Graphics: ${KITS[$('#kit').value]}
 - Data source: ${SOURCES[$('#src').value]}
-${same?'':`- The original is ${d.screen.width}x${d.screen.height}, ${d.screen.shape}. Rearrange it for my display; keep the main number the largest.\n`}
+${b.notes?`\nABOUT THIS BOARD (tested)\n${list(b.notes)}\n- More: ${b.page}\n`:''}${same?'':`- The original is ${d.screen.width}x${d.screen.height}, ${d.screen.shape}. Rearrange it for my display; keep the main number the largest.\n`}
 LAYOUT
 ${list(d.layout)}
 
 BEHAVIOR
 ${list(d.behavior)}
+
+IN THE PICTURE
+- An orange "SIM" badge marks simulated data. Show it only then.
+- A row of small dots at the bottom shows which of several screens is open. Leave it out if you build only one.
 
 DATA (names and units as in Signal K; convert the units for showing)
 ${d.data.map(x=>`- ${x.label}: ${x.signalk} [${x.unit}]`).join('\n')}

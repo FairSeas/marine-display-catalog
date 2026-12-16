@@ -59,7 +59,8 @@
   "layout": [
     "Upper two thirds: the compass ring with the wind speed in the middle and wind marks on the rim.",
     "Lower third: speed on the left, depth on the right, split by a thin line.",
-    "The small names above the numbers carry the units."
+    "The small names above the numbers carry the units.",
+    "A sail icon in the top right corner shows which sails are up, as the crew has set it. It is grey when the reminder to reef is off. Leave it out if you do not want that."
   ],
   "behavior": [
     "A small red bell by the depth shows that the shallow alarm is set.",

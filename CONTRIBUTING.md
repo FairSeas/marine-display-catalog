@@ -25,8 +25,8 @@ Not used to GitHub? Open an issue with your pictures and a short description ins
 | `board` | An `id` from `boards/boards.json`, or `other` |
 | `pictures` | File names. Leave out `day` and `night` if you don't have them |
 | `simulated` | `true` if the pictures show simulated boat data |
-| `data` | Each value with its [Signal K path](https://signalk.org/specification/latest/doc/vesselsBranch.html) and unit |
-| `layout`, `behavior` | Short sentences. They go straight into the prompt, so write what another person needs to rebuild the screen |
+| `data` | Each value with its [Signal K path](https://signalk.org/specification/latest/doc/vesselsBranch.html) and unit. Say which way is positive, such as `rad, + = starboard`. List everything the picture shows |
+| `layout`, `behavior` | Short sentences. They go straight into the prompt, so write what another person needs to rebuild the screen. Explain every icon and small text in the picture |
 | `note` | Optional safety note |
 
 ## Rules

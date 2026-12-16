@@ -18,8 +18,8 @@
     { "label": "Position accuracy", "signalk": "navigation.gnss.horizontalAccuracy (added by the FairSeas plugin from NMEA 0183 GST)", "unit": "m" },
     { "label": "Magnetic heading", "signalk": "navigation.headingMagnetic", "unit": "rad" },
     { "label": "Magnetic variation", "signalk": "navigation.magneticVariation", "unit": "rad" },
-    { "label": "Heel and pitch", "signalk": "navigation.attitude", "unit": "rad (roll, pitch)" },
-    { "label": "Rate of turn", "signalk": "navigation.rateOfTurn", "unit": "rad/s" }
+    { "label": "Heel and pitch", "signalk": "navigation.attitude", "unit": "rad (roll, pitch), + = starboard side down, bow up" },
+    { "label": "Rate of turn", "signalk": "navigation.rateOfTurn", "unit": "rad/s, + = turning to starboard" }
   ],
   "layout": [
     "Top line: fix type, satellites used and in view, HDOP, accuracy, altitude and UTC time.",

@@ -50,7 +50,8 @@
     "Compass ring almost as wide as the screen. The heading sits in a small badge at the top.",
     "Wind speed in the middle, large enough to read from the helm.",
     "Solid blue arrow on the rim for apparent wind, small yellow mark for true wind.",
-    "A thin wind speed log across the bottom."
+    "A thin wind speed log across the bottom.",
+    "A sail icon in the top right corner shows which sails are up, as the crew has set it. It is grey when the reminder to reef is off. Leave it out if you do not want that."
   ],
   "behavior": [
     "Tap the number to switch between apparent wind, true wind and heading.",

@@ -12,8 +12,8 @@
   "simulated": true,
   "data": [
     { "label": "Magnetic heading", "signalk": "navigation.headingMagnetic", "unit": "rad" },
-    { "label": "Heel and pitch", "signalk": "navigation.attitude", "unit": "rad (roll, pitch)" },
-    { "label": "Rate of turn", "signalk": "navigation.rateOfTurn", "unit": "rad/s" },
+    { "label": "Heel and pitch", "signalk": "navigation.attitude", "unit": "rad (roll, pitch), + = starboard side down, bow up" },
+    { "label": "Rate of turn", "signalk": "navigation.rateOfTurn", "unit": "rad/s, + = turning to starboard" },
     { "label": "Calibration progress", "signalk": "not in Signal K: worked out from the raw compass and gyro readings in the sensor box", "unit": "% per axis, degrees turned" },
     { "label": "Deviation card", "signalk": "not in Signal K: stored in the sensor box", "unit": "degrees, 8 headings" }
   ],

@@ -26,21 +26,29 @@
       "unit": "rad"
     },
     {
+      "label": "Magnetic variation, for the small true heading",
+      "signalk": "navigation.magneticVariation",
+      "unit": "rad, + = east"
+    },
+    {
       "label": "Heel and pitch",
       "signalk": "navigation.attitude",
-      "unit": "rad (roll, pitch)"
+      "unit": "rad (roll, pitch), + = starboard side down, bow up"
     },
     {
       "label": "Rate of turn",
       "signalk": "navigation.rateOfTurn",
-      "unit": "rad/s"
+      "unit": "rad/s, + = turning to starboard"
     }
   ],
   "layout": [
-    "Top: a compass card that turns under a fixed boat seen from above. Heading at the bow, rate of turn under the stern.",
-    "Bottom left: heel, the boat seen from behind.",
-    "Bottom right: pitch, the boat seen from the side.",
-    "Half-circle scales to 15°, with the reading at the masthead."
+    "Top: a compass card that turns under a fixed boat seen from above. Magnetic heading at the bow, rate of turn under the stern, without a sign.",
+    "Top left, small: true heading, which is magnetic heading plus variation. Leave it out when there is no variation.",
+    "Top right: a small boat icon, green while the heading arrives and grey when it does not.",
+    "Bottom left: heel, the boat seen from behind. With the starboard side down it leans to the right.",
+    "Bottom right: pitch, the boat seen from the side with the bow to the right. With the bow up, the mast leans to the left.",
+    "Half-circle scales to 15°, with a mark every 5°. The scale is enlarged five times, so 15° sits at 75° on the arc.",
+    "The whole small boat turns with the mast, also five times the real angle, and stops at 17°. The number rides upright at the masthead and shows the real angle."
   ],
   "behavior": [
     "Redraw about 10 times a second while the boat turns, so the card moves smoothly.",

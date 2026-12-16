@@ -60,7 +60,8 @@
     "A dashed red circle for the alarm radius with the anchor in the middle.",
     "The boat drawn to its heading, its recent track and a line to the anchor with the distance.",
     "Arrows on the rim for wind and current, each with its speed.",
-    "Bottom row: rode length, scope and depth."
+    "Bottom row: rode length, scope and depth. Scope is the rode divided by the depth.",
+    "An anchor icon in the top right corner: green while the anchor is down, red during an alarm, grey when it is up."
   ],
   "behavior": [
     "Hold the anchor icon for one second to drop or raise the anchor.",
