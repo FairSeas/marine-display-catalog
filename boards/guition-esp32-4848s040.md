@@ -49,6 +49,8 @@ for the screen, but not for the touch panel.
 - **Own types go in a header.** Arduino adds function declarations at the top of the sketch, before your own `struct`
   types. Put the types in a separate `.h` file, or you get "does not name a type".
 - **Memory is shared.** Large screen buffers in internal memory can stop Wi-Fi and HTTPS from working.
+- **Protect it on a boat.** FairSeas takes the display apart and coats the circuit board with silicone conformal coating
+  against salt and moisture. [How to do it](https://github.com/FairSeas/FairSeas#protected-against-salt-and-moisture).
 - **USB cable:** if the computer doesn't see the display, try another cable first. Some only carry power.
 
 Working code: [FairSeas displays](https://github.com/FairSeas/FairSeas/tree/main/displays).
