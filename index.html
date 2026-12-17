@@ -86,7 +86,8 @@ const NEED={
 const need=web=>`<ul>${(web?['ai','web','data']:['usb','pc','ai','ide','core','lib','data']).map(k=>NEED[k]).map(([n,u,w])=>`<li><b>${u?`<a href="${u}">${n}</a>`:n}.</b> ${w}</li>`).join('')}</ul>
   ${web?'':`<p>Optional: a coding assistant such as <a href="https://claude.com/product/claude-code">Claude Code</a> can edit the files, build the program and fix errors for you. If the computer doesn't find the display with a good cable, it may need a USB driver. The Guition display, for example, uses the <a href="https://www.wch-ic.com/downloads/CH341SER_EXE.html">CH340 driver (Windows)</a>.</p>`}`;
 const MODES={
-  new:`ROOM FOR MORE SCREENS
+  new:`NEW PROGRAM, WITH ROOM FOR MORE SCREENS
+- This replaces the program that is on the display now.
 - I may add more screens later. Put each screen in its own file, and share the data, settings, colors and touch between them.
 - Remind me to keep all the code files. I need them to add a screen, and they cannot be copied back from the display.`,
   add:`ADD TO MY EXISTING PROGRAM
@@ -114,7 +115,7 @@ function gallery(){
   <h2>How to use a design</h2>
   <ul><li>Open a design and choose your board and where your data comes from.</li><li>Copy the prompt, add your own wishes and paste it into your assistant together with the picture.</li><li>Put the code in Arduino IDE, connect the display with USB and press Upload. The first build can take a long time, up to half an hour on a slow computer. If you get an error, paste it into your assistant.</li><li>Test with simulated data before you use it on the boat.</li></ul>
   <h2>Add more screens</h2>
-  <p>Already made a screen? Open another design and choose <b>A display I already made</b>. Give your assistant the prompt, the picture and all your code files. It then adds the screen to your program, and you swipe between them.</p>
+  <p>Already made a screen? Open another design and choose <b>Add a screen: keep what's on it</b>. Give your assistant the prompt, the picture and all your code files. It then adds the screen to your program, and you swipe between them.</p>
   <ul><li><b>Keep your code files.</b> An upload replaces the whole program, and the code cannot be copied back from the display.</li><li><b>Your settings stay.</b> Wi-Fi and other saved choices survive an upload, as long as Arduino IDE does not erase the display first. Leave <b>Erase All Flash Before Sketch Upload</b> on Disabled, and keep the same partition scheme.</li><li><b>Want many screens at once?</b> Start from the <a href="https://github.com/FairSeas/FairSeas/tree/main/displays">FairSeas display code</a>, made for the Guition display.</li></ul>
   <h2>Other projects</h2>
   <p>Made by others and only linked here. Check each project's license before copying anything.</p>
@@ -186,7 +187,7 @@ function detail(d){
     <h3>Data</h3><div class="scroll"><table><thead><tr><th>Value</th><th>Signal K</th><th>Unit</th></tr></thead><tbody>${d.data.map(x=>`<tr><td>${esc(x.label)}</td><td><code>${esc(x.signalk)}</code></td><td>${esc(x.unit)}</td></tr>`).join('')}</tbody></table></div>
   </div></div>
   <h2>Make your own version</h2>
-  <div class="opts"><label>Start with<select id="mode"><option value="new">A new display</option><option value="add">A display I already made</option></select></label>
+  <div class="opts"><label>Start with<select id="mode"><option value="new">New display: erase what's on it</option><option value="add">Add a screen: keep what's on it</option></select></label>
   <label>Display<select id="board">${BOARDS.map(b=>`<option value="${esc(b.id)}"${b.id===d.board?' selected':''}>${esc(b.name)}</option>`).join('')}</select></label>
   <label>Data source<select id="src"><option value="signalk">Signal K</option><option value="n2k">NMEA 2000 (CAN)</option><option value="nmea0183">NMEA 0183 over Wi-Fi</option><option value="choose">Choose on the display</option></select></label>
   <label>Graphics<select id="kit"><option value="any">Let the assistant suggest</option><option value="lvgl">LVGL</option><option value="gfx">Arduino_GFX</option><option value="web">Web page</option></select></label></div>
