@@ -117,6 +117,18 @@ function gallery(){
   <h2>Add more screens</h2>
   <p>Already made a screen? Open another design and choose <b>Add a screen: keep what's on it</b>. Give your assistant the prompt, the picture and all your code files. It then adds the screen to your program, and you swipe between them.</p>
   <ul><li><b>Keep your code files.</b> An upload replaces the whole program, and the code cannot be copied back from the display.</li><li><b>Your settings stay.</b> Wi-Fi and other saved choices survive an upload, as long as Arduino IDE does not erase the display first. Leave <b>Erase All Flash Before Sketch Upload</b> on Disabled, and keep the same partition scheme.</li><li><b>Want many screens at once?</b> Start from the <a href="https://github.com/FairSeas/FairSeas/tree/main/displays">FairSeas display code</a>, made for the Guition display.</li></ul>
+  <h2>LVGL or Arduino GFX?</h2>
+  <p>Both can draw these designs. We measured them on the same 4-inch display, drawing the same two screens; LVGL was compared with Arduino GFX plus our own smooth drawing. One test on one display: your board and screens may give different results.</p>
+  <div class="scroll"><table><thead><tr><th>Arduino GFX suits you if</th><th>LVGL suits you if</th></tr></thead><tbody>
+  <tr><td>Your screens are custom gauges, dials and big numbers</td><td>Your screens are mostly buttons, lists, menus and sliders</td></tr>
+  <tr><td>Memory is tight, or Wi-Fi needs the RAM</td><td>You want ready-made widgets, animations and themes</td></tr>
+  <tr><td>You want builds that take minutes</td><td>You can wait for a long first build (over 45 minutes in our test)</td></tr>
+  <tr><td>You add screens to a program that already uses it</td><td>You start a new display from scratch</td></tr>
+  <tr><td>Much of the screen moves at once</td><td>Most of the screen stays still between updates</td></tr>
+  </tbody></table></div>
+  <p>What we learned:</p>
+  <ul><li><b>Redraw only what changed.</b> That mattered more than which library drew it.</li><li><b>Smooth edges</b> make screens look much better, but make pictures sent to a laptop about twice as large.</li><li><b>LVGL fills shapes as triangles</b> and leaves faint lines where they meet.</li></ul>
+  <p><a href="https://github.com/FairSeas/FairSeas/blob/main/displays/benchmark/README.md">The full benchmark, with pictures and numbers</a></p>
   <h2>Other projects</h2>
   <p>Made by others and only linked here. Check each project's license before copying anything.</p>
   <div class="scroll"><table><thead><tr><th>Project</th><th>Screens</th><th>Data</th><th>License</th></tr></thead><tbody>${PROJECTS.map(p=>`<tr><td><a href="${link(p.url)}">${esc(p.name)}</a><br><span class="mut">${esc(p.board)}</span></td><td>${esc(p.screens)}${p.caution?`<br><b>${esc(p.caution)}</b>`:''}</td><td>${esc(p.data)}</td><td>${esc(p.license)}</td></tr>`).join('')}</tbody></table></div>
