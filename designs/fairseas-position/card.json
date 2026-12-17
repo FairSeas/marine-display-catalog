@@ -26,6 +26,11 @@
       "unit": "deg"
     },
     {
+      "label": "Apparent wind speed",
+      "signalk": "environment.wind.speedApparent",
+      "unit": "m/s"
+    },
+    {
       "label": "True wind speed",
       "signalk": "environment.wind.speedTrue",
       "unit": "m/s"
@@ -53,6 +58,10 @@
     "A small red bell by the depth shows that the shallow alarm is set."
   ],
   "behavior": [
+    "Tap the position to change its format: degrees and decimal minutes, then degrees, minutes and seconds, then decimal degrees.",
+    "Tap the wind to switch between apparent and true.",
+    "Tap the speed to change its unit: kts, mph and km/h. Tap the depth for meters and feet.",
+    "Remember these choices after a restart.",
     "Show three decimals of a minute (about 2 meters).",
     "Show \"--\" when a value is older than 5 seconds. When no data arrives at all, fade the screen to grey and show a red \"No instrument data\" label.",
     "Three color sets: Normal (light on near-black), Day (black on white) and Night (dim red on black). Swipe up or down to change."

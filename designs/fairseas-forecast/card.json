@@ -30,6 +30,7 @@
     "Place name beside the title."
   ],
   "behavior": [
+    "Tap anywhere to fetch a new forecast now.",
     "Fetch new data a few times an hour and keep the last forecast when the internet is gone.",
     "Turn strong wind amber or red."
   ]

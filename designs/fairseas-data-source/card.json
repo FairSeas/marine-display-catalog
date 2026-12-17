@@ -1,0 +1,35 @@
+{
+  "title": "Data source",
+  "category": "System",
+  "summary": "Choose on the display where the boat data comes from: Signal K, NMEA 0183 over Wi-Fi or NMEA 2000.",
+  "author": "FairSeas",
+  "license": "MIT",
+  "source": "https://github.com/FairSeas/FairSeas/tree/main/displays",
+  "screen": { "width": 480, "height": 480, "shape": "square", "inches": 4 },
+  "board": "guition-esp32-4848s040",
+  "pictures": { "normal": "normal.png" },
+  "simulated": false,
+  "pictureNote": "The picture is a drawing with example names. The FairSeas displays do not have this screen.",
+  "data": [
+    { "label": "Chosen source and its address", "signalk": "not in Signal K: stored on the display", "unit": "text" },
+    { "label": "Values arriving and time since the last message", "signalk": "not in Signal K: worked out on the display", "unit": "text, seconds" }
+  ],
+  "layout": [
+    "One large row per source, with its name and one line about the connection. The chosen one is blue.",
+    "Signal K: over Wi-Fi from a Signal K server.",
+    "NMEA 0183: over Wi-Fi from a gateway, by UDP or TCP.",
+    "NMEA 2000: by cable. It uses CAN, so it needs a CAN transceiver on the display.",
+    "Simulated: made-up data for testing.",
+    "Below: which values arrive and how old the last message is, in green. In amber when nothing arrives.",
+    "A button to change the address and port. Back at the top right."
+  ],
+  "behavior": [
+    "Show only the sources this display can use. Without a CAN transceiver, leave NMEA 2000 out.",
+    "Use one source at a time and never mix values from two of them. Clear all old values when the source changes.",
+    "Turn every source into the same set of values with the same units, so that all screens work with any of them.",
+    "Change only after a tap on a row and a second tap to confirm. If nothing arrives within 15 seconds, say so and offer to go back.",
+    "Show the SIM badge on every screen while the data is simulated.",
+    "Keep the choice after a restart."
+  ],
+  "note": "Only listen on NMEA 2000: use 250 kbit/s and the listen-only mode of the CAN controller, and leave its termination resistor off. Connect it to the boat's NMEA 2000 network with a proper drop cable, never to an engine's own CAN network."
+}

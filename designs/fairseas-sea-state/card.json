@@ -34,6 +34,8 @@
     "Bottom card: tide height now, rising or falling, next high and low water, and the curve with a dot at \"now\"."
   ],
   "behavior": [
+    "Tap anywhere to switch between meters and feet.",
+    "Remember these choices after a restart.",
     "Say which level the tide heights refer to."
   ],
   "note": "Tide heights from a sea level model are not depths below chart datum. Do not add them to charted depths."

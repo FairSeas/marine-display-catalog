@@ -1,0 +1,50 @@
+{
+    "title":  "Settings",
+    "category":  "System",
+    "summary":  "Wi-Fi, the place for the weather and the brightness, always the last screen.",
+    "author":  "FairSeas",
+    "license":  "MIT",
+    "source":  "https://github.com/FairSeas/FairSeas/tree/main/displays",
+    "guide":  "https://github.com/FairSeas/FairSeas/blob/main/displays/GUIDE.md#settings",
+    "screen":  {
+                   "width":  480,
+                   "height":  480,
+                   "shape":  "square",
+                   "inches":  4
+               },
+    "board":  "guition-esp32-4848s040",
+    "pictures":  {
+                     "normal":  "normal.png"
+                 },
+    "simulated":  false,
+    "pictureNote":  "The picture is a drawing with example names. The FairSeas displays have no Data source button.",
+    "data":  [
+                 {
+                     "label":  "Wi-Fi name, strength and address",
+                     "signalk":  "not in Signal K: from the display",
+                     "unit":  "text, dBm"
+                 },
+                 {
+                     "label":  "Place and time zone",
+                     "signalk":  "not in Signal K: stored on the display",
+                     "unit":  "text, deg, hours"
+                 },
+                 {
+                     "label":  "Brightness",
+                     "signalk":  "not in Signal K: stored on the display",
+                     "unit":  "%"
+                 }
+             ],
+    "layout":  [
+                   "Top card: the Wi-Fi name, \"Connected\" with the address in green or \"Not connected\" in amber, signal bars and a button to change it.",
+                   "Bottom card: the place used for the weather, its position and time zone, and a button to change it. Leave it out if you show no weather.",
+                   "Right: a tall brightness slider with its value in percent, a bright sun at the top and a dim one at the bottom.",
+                   "Top right: buttons to Data source, where the boat data comes from, and to Display setup. Leave out the ones you do not build."
+               ],
+    "behavior":  [
+                     "Make this the last screen in the row.",
+                     "Change the brightness while the finger slides. Never go below 5%, so the screen can always be read.",
+                     "Keep every setting after a restart. Save a few seconds after the last change, and only what has changed.",
+                     "Use the same dark colors all the time. No Day and Night colors here."
+                 ]
+}

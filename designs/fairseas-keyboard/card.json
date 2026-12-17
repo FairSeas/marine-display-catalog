@@ -1,0 +1,42 @@
+{
+    "title":  "On-screen keyboard",
+    "category":  "System",
+    "summary":  "Type a Wi-Fi password, a place or a name for the display.",
+    "author":  "FairSeas",
+    "license":  "MIT",
+    "source":  "https://github.com/FairSeas/FairSeas/tree/main/displays",
+    "guide":  "https://github.com/FairSeas/FairSeas/blob/main/displays/GUIDE.md#settings",
+    "screen":  {
+                   "width":  480,
+                   "height":  480,
+                   "shape":  "square",
+                   "inches":  4
+               },
+    "board":  "guition-esp32-4848s040",
+    "pictures":  {
+                     "normal":  "normal.png"
+                 },
+    "simulated":  false,
+    "pictureNote":  "The picture is a drawing with example names.",
+    "data":  [
+                 {
+                     "label":  "Typed text",
+                     "signalk":  "not in Signal K: typed on the display",
+                     "unit":  "text"
+                 }
+             ],
+    "layout":  [
+                   "The text field at the top with a cursor. For a password, stars and a Show button, with the number of characters below.",
+                   "One line of help under the field, such as the network name. Errors are orange.",
+                   "Four rows of large keys: letters, shift, delete, 123, space and one blue key that says what it does: Connect, Search or Save.",
+                   "Back at the top right."
+               ],
+    "behavior":  [
+                     "Tap \"123\" for numbers and signs, and \"#+=\" for more signs.",
+                     "Shift makes one capital letter.",
+                     "Tap Show or Hide to see or hide the password.",
+                     "A wrong password keeps the text, so it can be corrected.",
+                     "Make each key react a little outside its edge, so it is easier to hit on a moving boat."
+                 ],
+    "note":  "Do not log the touches while a password is typed. Their positions would give it away."
+}

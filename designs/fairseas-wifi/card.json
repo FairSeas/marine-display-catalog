@@ -1,0 +1,40 @@
+{
+    "title":  "Choose Wi-Fi",
+    "category":  "System",
+    "summary":  "A list of networks, so nobody has to put the Wi-Fi name or password in the code.",
+    "author":  "FairSeas",
+    "license":  "MIT",
+    "source":  "https://github.com/FairSeas/FairSeas/tree/main/displays",
+    "guide":  "https://github.com/FairSeas/FairSeas/blob/main/displays/GUIDE.md#settings",
+    "screen":  {
+                   "width":  480,
+                   "height":  480,
+                   "shape":  "square",
+                   "inches":  4
+               },
+    "board":  "guition-esp32-4848s040",
+    "pictures":  {
+                     "normal":  "normal.png"
+                 },
+    "simulated":  false,
+    "pictureNote":  "The picture is a drawing with example names.",
+    "data":  [
+                 {
+                     "label":  "Networks nearby",
+                     "signalk":  "not in Signal K: a Wi-Fi scan on the display",
+                     "unit":  "name, dBm, open or locked"
+                 }
+             ],
+    "layout":  [
+                   "One row per network, seven on a page: the name, a lock if it needs a password, and signal bars. The network in use is blue.",
+                   "Top right: Rescan and Back. At the bottom: Previous and More, with the page number between them."
+               ],
+    "behavior":  [
+                     "Sort by strength and show each name only once.",
+                     "Tap a locked network to open the keyboard for its password. Tap an open one to connect.",
+                     "Show \"Connecting\" and try for 15 seconds. Save the network only if it works. Otherwise say so and go back to the old one.",
+                     "Without a saved network at the first start, open this screen.",
+                     "Keep the chosen network after a restart."
+                 ],
+    "note":  "Never write the Wi-Fi password to a log or show it on a web page."
+}

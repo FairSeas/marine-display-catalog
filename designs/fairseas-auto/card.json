@@ -54,6 +54,9 @@
     "Tack buttons at the sides. Only the one that makes sense is lit."
   ],
   "behavior": [
+    "Tap the title in standby to switch between wind angle and heading. While the pilot steers, this needs a one-second hold.",
+    "Hold the wheel icon for one second to engage or go to standby.",
+    "Tap -10, -1, +1 or +10 to change the course or the wind angle.",
     "Tacking needs a one-second hold, so a wet sleeve cannot do it.",
     "In standby the buttons are dim and do nothing.",
     "Three color sets: Normal (light on near-black), Day (black on white) and Night (dim red on black). Swipe up or down to change."

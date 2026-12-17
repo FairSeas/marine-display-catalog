@@ -13,7 +13,7 @@ it needs, and a prompt you can paste into Claude, ChatGPT or another assistant t
 |---|---|---|---|
 | <img src="designs/fairseas-wind/normal.png" width="200" alt="Wind screen"> | <img src="designs/fairseas-anchor/normal.png" width="200" alt="Anchor watch screen"> | <img src="designs/fairseas-engines/normal.png" width="200" alt="Engines screen"> | <img src="designs/fairseas-boat/normal.png" width="200" alt="Boat attitude screen"> |
 
-The catalog starts with seventeen designs from [FairSeas](https://github.com/FairSeas/FairSeas). More are welcome:
+The catalog starts with twenty-two designs from [FairSeas](https://github.com/FairSeas/FairSeas). More are welcome:
 [add your design](CONTRIBUTING.md).
 
 ## What you need

@@ -32,6 +32,10 @@
     "A bell in the top right corner: red when the alarm is set."
   ],
   "behavior": [
+    "Tap the title to change the unit: meters and feet.",
+    "Tap the bell to set the alarm depth with a slider from 0.1 to 10 meters. All the way to the left is off.",
+    "Tap \"Log\" or \"15:00\" to hide or show the line at the bottom.",
+    "Remember these choices after a restart.",
     "Alarm when the depth is less than the limit. Clear it only after 10 seconds at 0.3 meters deeper than the limit, so it does not flicker.",
     "The line at the bottom shows the last 15 minutes, one sample every 10 seconds, newest at the left, with the highest and lowest value marked.",
     "Show \"--\" when a value is older than 5 seconds. When no data arrives at all, fade the screen to grey and show a red \"No instrument data\" label.",

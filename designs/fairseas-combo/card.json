@@ -63,6 +63,11 @@
     "A sail icon in the top right corner shows which sails are up, as the crew has set it. It is grey when the reminder to reef is off. Leave it out if you do not want that."
   ],
   "behavior": [
+    "Tap the title to change the wind unit: kts, km/h, mph and m/s.",
+    "Tap the letters inside the ring to change the view: AWS (apparent wind), TWS (true wind), HDG (compass that turns with the boat).",
+    "Tap the speed to change its unit: kts, mph and km/h. Tap the depth for meters and feet.",
+    "Tap the sail icon to choose which sails are up and to turn the reminder to reef on or off.",
+    "Remember these choices after a restart.",
     "A small red bell by the depth shows that the shallow alarm is set.",
     "Show \"--\" when a value is older than 5 seconds. When no data arrives at all, fade the screen to grey and show a red \"No instrument data\" label.",
     "Three color sets: Normal (light on near-black), Day (black on white) and Night (dim red on black). Swipe up or down to change."

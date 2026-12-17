@@ -7,6 +7,20 @@
       "Draw to a canvas in PSRAM and copy only the strips that changed",
       "Arduino sketch: put your own struct types in a separate .h file, or it may not compile"
     ] },
+  { "id": "waveshare-esp32-s3-touch-lcd-4", "name": "Waveshare ESP32-S3-Touch-LCD-4 (4 inch)", "width": 480, "height": 480, "shape": "square", "page": "https://github.com/FairSeas/marine-display-catalog/blob/main/boards/waveshare-esp32-s3-touch-lcd-4.md",
+    "untested": true,
+    "notes": [
+      "Ask me which hardware version I have (V1 to V4) before writing code. The helper chip that switches the backlight and resets the screen differs",
+      "ESP32-S3 with 16 MB flash and 8 MB PSRAM. Arduino: board ESP32S3 Dev Module, flash size 16MB, partition scheme 16M Flash (3MB APP / 9.9MB FATFS), PSRAM set to OPI PSRAM, USB CDC On Boot enabled",
+      "V4 helper chip: CH32V003 on I2C, SDA GPIO 15, SCL GPIO 7, address 0x24. Before starting the screen write register 0x02 = 0xFF, 0x03 = 0x00, wait 200 ms, 0x03 = 0x2A, wait 200 ms",
+      "V1 to V3 helper chip: TCA9554, according to the older documentation. I2C is SDA GPIO 15, SCL GPIO 7 on V2 and V3, but SDA GPIO 8, SCL GPIO 9 on V1. Follow the maker's example for that version",
+      "Screen: ST7701, with GFX Library for Arduino. Arduino_SWSPI CS 42, SCK 2, MOSI 1. RGB panel DE 40, VSYNC 39, HSYNC 38, PCLK 41, R0-R4 46 3 8 18 17, G0-G5 14 13 12 11 10 9, B0-B4 5 45 48 47 21. Horizontal polarity 1, front porch 10, pulse 8, back porch 50; vertical 1, 10, 8, 20. st7701_type1_init_operations, rotation 2",
+      "Touch: GT911 on I2C, SDA GPIO 15, SCL GPIO 7, address 0x5D or 0x14",
+      "If NMEA 2000 is used: CAN TX GPIO 6, RX GPIO 0, 250 kbit/s, listen-only mode, 120 ohm switch off. Do not copy the maker's CAN examples, because they transmit",
+      "Draw to a canvas in PSRAM and copy only the strips that changed",
+      "Arduino sketch: put your own struct types in a separate .h file, or it may not compile",
+      "Maker's examples: https://github.com/waveshareteam/ESP32-S3-Touch-LCD-4"
+    ] },
   { "id": "square-480", "name": "Another 4 inch square display", "width": 480, "height": 480, "shape": "square" },
   { "id": "round-480", "name": "Round display", "width": 480, "height": 480, "shape": "round" },
   { "id": "wide-800x480", "name": "Wide display, 4.3 to 7 inch", "width": 800, "height": 480, "shape": "wide" },

@@ -15,5 +15,10 @@
   "fairseas-sea-state",
   "fairseas-engine-room",
   "fairseas-startup",
-  "fairseas-screensaver"
+  "fairseas-screensaver",
+  "fairseas-settings",
+  "fairseas-wifi",
+  "fairseas-data-source",
+  "fairseas-keyboard",
+  "fairseas-display-setup"
 ]

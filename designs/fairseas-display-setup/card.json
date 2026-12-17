@@ -1,0 +1,41 @@
+{
+    "title":  "Display setup",
+    "category":  "System",
+    "summary":  "The name of the display, which way it is turned, and which screens it shows.",
+    "author":  "FairSeas",
+    "license":  "MIT",
+    "source":  "https://github.com/FairSeas/FairSeas/tree/main/displays",
+    "guide":  "https://github.com/FairSeas/FairSeas/blob/main/displays/GUIDE.md#settings",
+    "screen":  {
+                   "width":  480,
+                   "height":  480,
+                   "shape":  "square",
+                   "inches":  4
+               },
+    "board":  "guition-esp32-4848s040",
+    "pictures":  {
+                     "normal":  "normal.png"
+                 },
+    "simulated":  false,
+    "data":  [
+                 {
+                     "label":  "Name, direction, roles and screens",
+                     "signalk":  "not in Signal K: stored on the display",
+                     "unit":  "text, degrees, on or off"
+                 }
+             ],
+    "layout":  [
+                   "Top: the name with a Change button, and an amber Turn button with the direction in degrees.",
+                   "Middle: three roles, Navigate, Monitor and Weather, as tiles with a check box.",
+                   "Bottom: one tile with a check box per screen, in two columns. Screens that belong to no chosen role are grey.",
+                   "Back at the top right."
+               ],
+    "behavior":  [
+                     "A role is a group of screens. Tap a role to switch its screens on or off, and tap a screen to hide it.",
+                     "Always keep at least one role and one screen.",
+                     "Tap Turn to rotate the picture 90°. Ask to keep it, and turn back after 10 seconds without an answer, so nobody gets locked out.",
+                     "Tap Change to type a new name with the on-screen keyboard.",
+                     "Use the list of screens you really have. Leave the roles out if you only have a few.",
+                     "Keep everything after a restart."
+                 ]
+}

@@ -64,6 +64,9 @@
     "An anchor icon in the top right corner: green while the anchor is down, red during an alarm, grey when it is up."
   ],
   "behavior": [
+    "Tap the plot to set the alarm distance with a slider from 10 to 150 meters, set the rode length and zoom.",
+    "Tap the rode or the depth to switch between meters and feet.",
+    "Remember these choices after a restart.",
     "Hold the anchor icon for one second to drop or raise the anchor.",
     "Alarm when the boat is outside the circle for 5 seconds in a row. Clear it after 10 seconds back inside.",
     "Alarm too when the GPS position is lost for 15 seconds, because the watch can no longer see the boat.",

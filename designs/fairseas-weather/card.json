@@ -29,6 +29,10 @@
     "Four smaller cards: wind with a compass, rain, visibility with a color scale, sun and moon."
   ],
   "behavior": [
+    "Tap the place name to search for another place.",
+    "Tap a card to change its unit: temperature in °C or °F, wind in kts, km/h, mph and m/s, rain in mm or inches, visibility in km or nautical miles.",
+    "Tap sun and moon to update now.",
+    "Remember these choices after a restart.",
     "Color the pressure when it falls fast.",
     "Work out the sun and moon on the display, so they also show without internet."
   ]
