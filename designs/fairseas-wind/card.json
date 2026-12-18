@@ -54,6 +54,7 @@
     "A sail icon in the top right corner shows which sails are up, as the crew has set it. It is grey when the reminder to reef is off. Leave it out if you do not want that."
   ],
   "behavior": [
+    "Numbers: Wind speed is a whole number in kts, km/h and mph; in m/s it keeps one decimal below 10 (6.7) and is whole from 10. The heading and the angles on the ring are whole degrees. Missing values show as --, never an old number.",
     "Tap the title to change the wind unit: kts, km/h, mph and m/s.",
     "Tap the letters inside the ring to change the view: AWS (apparent wind), TWS (true wind), HDG (compass that turns with the boat) and CMP (compass with north at the top).",
     "Tap the sail icon to choose which sails are up and to turn the reminder to reef on or off.",

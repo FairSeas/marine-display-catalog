@@ -34,6 +34,7 @@
     "Bottom card: tide height now, rising or falling, next high and low water, and the curve with a dot at \"now\"."
   ],
   "behavior": [
+    "Numbers: wave height has one decimal and the period whole seconds (2.6 ft, 4 s). Tide has two decimals with a sign (+0.49, -1.67). Highest and lowest tide are written the same way.",
     "Tap anywhere to switch between meters and feet.",
     "Remember these choices after a restart.",
     "Say which level the tide heights refer to."

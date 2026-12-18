@@ -44,6 +44,7 @@
     "An engine icon in the top right corner: green while the engines report, grey when they do not."
   ],
   "behavior": [
+    "Numbers: rpm rounded to 10 (2030); coolant in whole degrees (82°); bilge water \"dry\" below 0.5 cm, then one decimal (1.5 cm). Missing values show as --.",
     "Everything is teal while normal. A warning turns only that engine amber, an alarm turns it red.",
     "Tap an engine for a detail page.",
     "Show \"Off\" only when the engine reports 0 rpm. Missing data must show \"--\", never look like a stopped engine.",

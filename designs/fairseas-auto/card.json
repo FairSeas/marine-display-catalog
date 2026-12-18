@@ -54,6 +54,7 @@
     "Tack buttons at the sides. Only the one that makes sense is lit."
   ],
   "behavior": [
+    "Numbers: the wind angle, the locked heading and the compass are whole degrees. Missing values show as --.",
     "Tap the title in standby to switch between wind angle and heading. While the pilot steers, this needs a one-second hold.",
     "Hold the wheel icon for one second to engage or go to standby.",
     "Tap -10, -1, +1 or +10 to change the course or the wind angle.",

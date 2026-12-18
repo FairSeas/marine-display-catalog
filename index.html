@@ -72,7 +72,7 @@ const SOURCES={
   n2k:'NMEA 2000, listen-only, through a CAN transceiver. Choose the matching PGNs for the values below and never transmit',
   nmea0183:'NMEA 0183 sentences over Wi-Fi (UDP or TCP) from a gateway. Choose the matching sentences for the values below',
   choose:'Let me choose on the display, and keep the choice after a restart: Signal K over Wi-Fi, NMEA 0183 over Wi-Fi, or NMEA 2000 (listen-only, through a CAN transceiver, if my display has one). Use one at a time. Turn them all into the same values, so the screens work with any of them. Build and test one first; ask me which'};
-const KITS={any:'Suggest a graphics library that suits the board',lvgl:'LVGL',gfx:'Arduino_GFX, drawing to an off-screen canvas',web:'A web page in plain HTML, CSS and JavaScript'};
+const KITS={any:'Suggest a graphics library that suits the board',lvgl:'LVGL',gfx:'Arduino_GFX, drawing to an off-screen canvas, with smooth (anti-aliased) edges and text',web:'A web page in plain HTML, CSS and JavaScript'};
 // what people need before they start: [name, link, why]
 const NEED={
   ai:['An AI assistant that accepts pictures','','<a href="https://claude.ai/">Claude</a>, <a href="https://chatgpt.com/">ChatGPT</a> or similar. The browser version is enough.'],
@@ -166,6 +166,7 @@ BEHAVIOR
 ${list(d.behavior)}
 
 IN THE PICTURE
+- Edges, needles, rings and text are smooth (anti-aliased), with no jagged steps. Match that look.
 - An orange "SIM" badge marks simulated data. Show it only then.
 - A row of small dots at the bottom shows which of several screens is open. If you build several, swipe left or right to change. Leave the dots out if you build only one.
 
@@ -175,6 +176,8 @@ ${d.note?`\nIMPORTANT\n- ${d.note}\n`:''}
 RULES
 - Only read from the boat. Never send anything to the NMEA 2000 network, the autopilot or the engines.
 - Missing or old data must be clearly visible. Never keep showing an old value as if it were current.
+- Show numbers exactly as the Numbers line under BEHAVIOR says: decimals, rounding and dashes for missing data.
+- Redraw only the parts of the screen that changed, so the screen stays smooth and quick.
 - Do not put Wi-Fi names or passwords in the code. Let me enter them on the display or on a setup page, and keep them after a restart.
 - Include a simulation mode with made-up data, clearly marked on the screen.
 - I may be new to this. List the software and libraries I need, with versions, and explain step by step how to install, build and run it.

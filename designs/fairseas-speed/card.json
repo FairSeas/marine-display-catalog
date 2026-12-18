@@ -37,11 +37,12 @@
     }
   ],
   "layout": [
-    "Speed over ground in the middle, one decimal.",
+    "Speed over ground in the middle: one decimal below 10, whole from 10.",
     "A thin log line at the bottom with its highest and lowest value.",
     "A satellite icon with the number of satellites in the top right corner."
   ],
   "behavior": [
+    "Numbers: boat speed keeps one decimal below 10 and is whole from 10 (5.4, 12); standing still shows 0, not 0.0. The highest and lowest values on the log are written the same way. Missing speed shows as --.",
     "Tap the title to change the unit: kts, mph and km/h.",
     "Tap \"Log\" or \"15:00\" to hide or show the line at the bottom.",
     "Remember these choices after a restart.",

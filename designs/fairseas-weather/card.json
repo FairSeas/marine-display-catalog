@@ -29,6 +29,7 @@
     "Four smaller cards: wind with a compass, rain, visibility with a color scale, sun and moon."
   ],
   "behavior": [
+    "Numbers: temperature, feels-like and pressure are whole numbers. Wind speed is a whole number in kts, km/h and mph; in m/s it keeps one decimal below 10 (6.7) and is whole from 10. Rain in whole mm, or inches with one decimal. Visibility keeps one decimal below 10 and is whole from 10; very clear shows 24+ km (13+ nm).",
     "Tap the place name to search for another place.",
     "Tap a card to change its unit: temperature in °C or °F, wind in kts, km/h, mph and m/s, rain in mm or inches, visibility in km or nautical miles.",
     "Tap sun and moon to update now.",

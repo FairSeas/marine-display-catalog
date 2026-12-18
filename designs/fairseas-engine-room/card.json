@@ -48,6 +48,7 @@
     "Thin lines between the sections instead of boxes."
   ],
   "behavior": [
+    "Numbers: the big temperature and humidity are whole numbers; the four probes, the ranges on the logs and the changes have one decimal (19.6). Missing values show as --.",
     "Tap the temperature or a probe to switch between °C and °F.",
     "Remember these choices after a restart.",
     "An engine icon in the corner is green while the sensor box reports and grey when it does not.",

@@ -64,6 +64,7 @@
     "An anchor icon in the top right corner: green while the anchor is down, red during an alarm, grey when it is up."
   ],
   "behavior": [
+    "Numbers: rode, alarm radius and distance from the anchor are whole meters or feet. Scope is rounded down (4:1), so it never shows more scope than there is. Depth keeps one decimal below 10 and is whole from 10. Wind speed is whole; current drift has one decimal.",
     "Tap the plot to set the alarm distance with a slider from 10 to 150 meters, set the rode length and zoom.",
     "Tap the rode or the depth to switch between meters and feet.",
     "Remember these choices after a restart.",

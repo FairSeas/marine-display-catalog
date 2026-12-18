@@ -63,6 +63,7 @@
     "A sail icon in the top right corner shows which sails are up, as the crew has set it. It is grey when the reminder to reef is off. Leave it out if you do not want that."
   ],
   "behavior": [
+    "Numbers: Wind speed is a whole number in kts, km/h and mph; in m/s it keeps one decimal below 10 (6.7) and is whole from 10. Boat speed and depth keep one decimal below 10 and are whole from 10 (5.4, 12; 6.6, 31 ft). A boat standing still shows 0, not 0.0. Missing values show as --.",
     "Tap the title to change the wind unit: kts, km/h, mph and m/s.",
     "Tap the letters inside the ring to change the view: AWS (apparent wind), TWS (true wind), HDG (compass that turns with the boat).",
     "Tap the speed to change its unit: kts, mph and km/h. Tap the depth for meters and feet.",
