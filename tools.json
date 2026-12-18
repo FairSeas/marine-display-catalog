@@ -1,0 +1,148 @@
+[
+  {
+    "id": "tool-boat-emulator",
+    "title": "Boat emulator",
+    "summary": "A made-up boat for testing at home: wind, depth, position, two engines, an autopilot and faults.",
+    "where": "Runs on a Raspberry Pi with Signal K",
+    "picture": "https://raw.githubusercontent.com/FairSeas/FairSeas/main/displays/screens/emulator.png",
+    "pictureAlt": "Emulator page on a display, with buttons for mode, wind, current, engines and fault",
+    "warning": "Never run it while navigating. Its values look like real ones.",
+    "uses": [
+      "Try a new screen without leaving the dock.",
+      "Test the reef, shallow, anchor and engine alarms.",
+      "Control it from a display, a browser or the command line."
+    ],
+    "commandsNote": "Put these after http://<your Pi>:3010",
+    "commands": [
+      ["/status", "Show the mode, settings and values"],
+      ["/set?mode=sail", "Start sailing: close-hauled, tacking every 4 minutes"],
+      ["/set?mode=sail&windBoost=12", "Strong wind, for the reef alarm"],
+      ["/set?mode=anchor&rode=30", "Lie at anchor on 30 m of rode"],
+      ["/set?drag=20", "Drag the anchor 20 m a minute"],
+      ["/set?veer=90", "Turn the wind 90° over 2 minutes"],
+      ["/set?engines=both&rpm=1800", "Run both engines, while sailing or at anchor"],
+      ["/set?faultEngine=port&fault=impeller", "Start a fault on the port engine"],
+      ["/set?fault=none", "Clear the fault"],
+      ["/restart", "Start the run again"],
+      ["/set?mode=off", "Stop"]
+    ],
+    "guide": "https://github.com/FairSeas/FairSeas/blob/main/pi/emulator/README.md",
+    "build": [
+      "A small Node.js program without extra packages, running as a service on a Raspberry Pi next to a Signal K server.",
+      "Once a second it calculates a believable boat and sends it to Signal K on the Pi itself: NMEA 0183 sentences over UDP for wind, heading, speed, depth and position, and Signal K deltas over UDP for engines and the simulated autopilot.",
+      "Modes: off, sail (close-hauled, tacking every 4 minutes, with gusts) and anchor (swinging on its rode). It starts in off.",
+      "Control it over HTTP: /status shows everything as JSON, /set changes settings such as mode, windBoost, veer, current, rode, drag, engines, rpm and fault, and /restart starts the run again. Limit every number to a sensible range.",
+      "Engines: rpm, gear, coolant, exhaust, oil and alternator temperature, and bilge water. Temperatures change slowly, as on a real engine.",
+      "Faults that develop from the moment they are set: no cooling water, overheating, alternator, bilge water.",
+      "Send its mode to Signal K every second while it runs, so that displays can show an orange SIM badge.",
+      "Use its own Signal K input, separate from the real instruments. Explain how to set the source priority.",
+      "The simulated autopilot must never reach a real one. Nothing may be sent to the boat's NMEA 2000 network.",
+      "Installing it must not make it start with the Pi. I start it only for testing."
+    ]
+  },
+  {
+    "id": "tool-screen-mirror",
+    "title": "Screen mirror",
+    "summary": "See a display live on a laptop and control it with the mouse.",
+    "where": "Runs on a Windows PC",
+    "warning": "A click does the same as a finger: it can silence an alarm or end the anchor watch.",
+    "uses": [
+      "Check a display at the helm from the saloon.",
+      "Show a screen to others, or take screenshots for a guide.",
+      "Click to tap, drag to swipe, hold to press and hold."
+    ],
+    "commandsNote": "In PowerShell, in the FairSeas displays/tools folder. Then open http://localhost:8765/",
+    "commands": [
+      [".\\screen-mirror.ps1 -Display 192.168.1.50", "Mirror one display"],
+      [".\\screen-mirror.ps1 -Display 192.168.1.51 -Port 8766", "Mirror a second one at the same time"]
+    ],
+    "guide": "https://github.com/FairSeas/FairSeas/blob/main/displays/tools/README.md#screen-mirror",
+    "build": [
+      "Two parts: web addresses in my display's program, and a small program on my computer that shows a page in the browser. Ask which computer and display I have.",
+      "On the display, /screen sends the current picture. Compress it, for example as runs of equal pixels, so a picture takes less than a second.",
+      "On the display, /touch?x=&y=&x2=&y2=&ms= acts as a finger: a tap, a swipe or a press and hold.",
+      "Both need a login, and both can be switched off on the display.",
+      "The program on the computer keeps the password. It reads it from a file and never sends it to the browser. The page only works on that computer.",
+      "The page asks for the next picture when the last one has arrived, shows the time, and says clearly when the display does not answer.",
+      "Sending a picture must not disturb the drawing, the touch or the alarms on the display."
+    ]
+  },
+  {
+    "id": "tool-screen-pictures",
+    "title": "Pictures of a screen",
+    "summary": "Save any screen as a PNG file, for a guide, a bug report or your own card in this catalog.",
+    "where": "Runs on a Windows PC",
+    "warning": "Pictures can show your position and Wi-Fi name. Look before you share them.",
+    "uses": [
+      "Save the screen that is showing, or change to another one first.",
+      "Preview the start-up screen or the screen saver without waiting for them."
+    ],
+    "commandsNote": "In PowerShell, in the FairSeas displays/tools folder",
+    "commands": [
+      [".\\get-screen.ps1 -Display 192.168.1.50 -Out now.png", "Save what the display shows"],
+      [".\\get-screen.ps1 -Display 192.168.1.50 -Page 3 -Out wind.png", "Change to screen 3 first"],
+      [".\\get-screen.ps1 -Display 192.168.1.50 -Extra \"saver=1\" -Out saver.png", "Save the screen saver"]
+    ],
+    "guide": "https://github.com/FairSeas/FairSeas/blob/main/displays/tools/README.md#pictures-of-a-screen",
+    "build": [
+      "On the display, a web address /screen that sends the current picture. It needs a login and can be switched off.",
+      "An option to change to a numbered screen first, and options to preview the start-up screen and the screen saver in that one picture.",
+      "On my computer, a short script that gets the picture and saves it as a PNG file. Ask which computer I have.",
+      "The script reads the password from a file and never shows it."
+    ]
+  },
+  {
+    "id": "tool-wifi-update",
+    "title": "Update and set up over Wi-Fi",
+    "summary": "Send new firmware to all displays, and change their name and screens, without a cable.",
+    "where": "Runs on a Windows PC; curl works from any computer",
+    "warning": "A display restarts when it is updated. Don't update while you depend on it.",
+    "uses": [
+      "Update displays that are built in and hard to reach.",
+      "See which version each display runs.",
+      "Set the name, roles and screens from the computer."
+    ],
+    "commandsNote": "The scripts are in the FairSeas displays/tools folder. The web addresses also open in a browser",
+    "commands": [
+      [".\\update-all.ps1 -List", "Show what each display runs"],
+      [".\\update-all.ps1 -Bin app.bin", "Update all displays, one after the other"],
+      ["http://192.168.1.50/info", "Name, version and state of one display"],
+      ["http://192.168.1.50/log", "Its log"],
+      ["http://192.168.1.50/notifications", "Its alerts now and today"],
+      ["http://192.168.1.50/setup?name=Helm&screens=1,3,5", "Set the name and choose the screens"]
+    ],
+    "guide": "https://github.com/FairSeas/FairSeas/blob/main/displays/tools/README.md#all-web-commands",
+    "build": [
+      "On the display, a page /update that takes a new program over Wi-Fi. It needs a login, and shows the progress on the screen.",
+      "Use a partition scheme with room for two programs, so that a failed upload leaves the old one working.",
+      "Each display makes its own random password the first time it starts. I can change it over USB only.",
+      "/info gives the name, version, address and state as JSON, without any secrets and without a login.",
+      "/setup changes the name and which screens are shown. It needs the login. The settings are kept after a restart and after an update.",
+      "On my computer, a script that updates a list of displays one at a time, and checks that each one comes back with the new version before it goes on."
+    ]
+  },
+  {
+    "id": "tool-signalk-health",
+    "title": "Signal K health check",
+    "summary": "Restarts Signal K by itself if it hangs, so the displays get their data back.",
+    "where": "Runs on a Raspberry Pi with Signal K",
+    "uses": [
+      "Keeps data coming when nobody is there to restart the server.",
+      "Writes every restart in the log, so you can see if it happens often."
+    ],
+    "commandsNote": "On the Pi, for example through ssh",
+    "commands": [
+      ["systemctl status signalk", "See if Signal K runs"],
+      ["journalctl -t signalk-health", "See what the health check has done"],
+      ["journalctl -u signalk -f", "Follow the Signal K log"],
+      ["sudo systemctl restart signalk", "Restart Signal K yourself"]
+    ],
+    "guide": "https://github.com/FairSeas/FairSeas/blob/main/pi/README.md#commands-for-the-pi",
+    "build": [
+      "A small shell script and a systemd timer on a Raspberry Pi, running every minute.",
+      "It asks the Signal K web address on the Pi itself for an answer, with a time limit.",
+      "After three misses in a row it restarts the Signal K service and writes it in the system log.",
+      "It does nothing while Signal K is stopped on purpose, or in the first 3 minutes after a start."
+    ]
+  }
+]

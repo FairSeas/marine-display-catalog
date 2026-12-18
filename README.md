@@ -23,12 +23,19 @@ For a small ESP32 touch display: the display, a USB data cable, a computer with 
 [catalog page](https://fairseas.github.io/marine-display-catalog/) has the full list, and the
 [board page](boards/guition-esp32-4848s040.md) has the versions that were tested.
 
+## Tools for testing and control
+
+No boat at hand? The [boat emulator](https://fairseas.github.io/marine-display-catalog/#tool-boat-emulator) makes up wind, depth,
+engines and faults. The [screen mirror](https://fairseas.github.io/marine-display-catalog/#tool-screen-mirror) shows a display on your
+laptop. The catalog page lists these and more, with commands and a prompt for each.
+
 ## What is here
 
 | Folder or file | What it is |
 |---|---|
 | `designs/` | One folder per design: `card.json` and its pictures |
 | `boards/` | Notes on display hardware |
+| `tools.json` | Helpers for testing and control: boat emulator, screen mirror, pictures, Wi-Fi update, health check |
 | `projects.json` | Links to similar projects by others |
 | `index.html` | The catalog page. No build step |
 

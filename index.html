@@ -97,12 +97,12 @@ const MODES={
 - Let me swipe left or right between the screens, with a row of dots at the bottom.
 - Keep the names of the saved settings and the partition scheme, so that my Wi-Fi and other choices are still there after the upload. On an ESP32, "Erase All Flash Before Sketch Upload" must be Disabled.
 - Ask me to make a copy of my working code first. Then give me the complete files and say which are new and which have changed.`};
-let DESIGNS=[],BOARDS=[],PROJECTS=[],cat='All',q='',look='normal',missing=0;
+let DESIGNS=[],BOARDS=[],PROJECTS=[],TOOLS=[],cat='All',q='',look='normal',missing=0;
 
 const pic=(d,l)=>`designs/${d.id}/${d.pictures[l]||d.pictures.normal}`;
 function gallery(){
   document.title='Marine Display Catalog';$('#all').hidden=true;
-  $('#top').innerHTML=`<h1>Marine Display Catalog</h1><p>Open screen designs for small homemade boat displays. Pick one, copy its prompt into Claude, ChatGPT or another assistant, and make your own version.</p><p><b>A supplement, not a replacement.</b> These displays are meant to add redundancy, a better view and more fun sailing. They are not intended to replace your boat's primary instruments, and should only listen to the boat's data, never interfere with it.</p>`;
+  $('#top').innerHTML=`<h1>Marine Display Catalog</h1><p>Open screen designs for small homemade boat displays. Pick one, copy its prompt into Claude, ChatGPT or another assistant, and make your own version.${TOOLS.length?' No boat at hand? See the <a href="#tools">tools for testing and control</a>.':''}</p><p><b>A supplement, not a replacement.</b> These displays are meant to add redundancy, a better view and more fun sailing. They are not intended to replace your boat's primary instruments, and should only listen to the boat's data, never interfere with it.</p>`;
   const cats=['All',...new Set(DESIGNS.map(d=>d.category))];
   $('#app').innerHTML=`
   <div class="bar" role="group" aria-label="Category">${cats.map(c=>`<button data-cat="${esc(c)}" aria-pressed="${c===cat}">${esc(c)}</button>`).join('')}
@@ -114,10 +114,13 @@ function gallery(){
   <p>For a small ESP32 touch display. A design can also be made as a web page, which needs no Arduino tools.</p>
   ${need(false)}
   <h2>How to use a design</h2>
-  <ul><li>Open a design and choose your board and where your data comes from.</li><li>Copy the prompt, add your own wishes and paste it into your assistant together with the picture.</li><li>Put the code in Arduino IDE, connect the display with USB and press Upload. The first build can take a long time, up to half an hour on a slow computer. If you get an error, paste it into your assistant.</li><li>Test with simulated data before you use it on the boat.</li></ul>
+  <ul><li>Open a design and choose your board and where your data comes from.</li><li>Copy the prompt, add your own wishes and paste it into your assistant together with the picture.</li><li>Put the code in Arduino IDE, connect the display with USB and press Upload. The first build can take a long time, up to half an hour on a slow computer. If you get an error, paste it into your assistant.</li><li>Test with simulated data before you use it on the boat. The <a href="#tool-boat-emulator">boat emulator</a> makes a whole boat of it.</li></ul>
   <h2>Add more screens</h2>
   <p>Already made a screen? Open another design and choose <b>Add a screen: keep what's on it</b>. Give your assistant the prompt, the picture and all your code files. It then adds the screen to your program, and you swipe between them.</p>
   <ul><li><b>Keep your code files.</b> An upload replaces the whole program, and the code cannot be copied back from the display.</li><li><b>Your settings stay.</b> Wi-Fi and other saved choices survive an upload, as long as Arduino IDE does not erase the display first. Leave <b>Erase All Flash Before Sketch Upload</b> on Disabled, and keep the same partition scheme.</li><li><b>Want many screens at once?</b> Start from the <a href="https://github.com/FairSeas/FairSeas/tree/main/displays">FairSeas display code</a>, made for the Guition display.</li></ul>
+  ${TOOLS.length?`<h2 id="tools">Tools for testing and control</h2>
+  <p>Helpers from FairSeas. Each has its commands, a guide and a prompt to make your own.</p>
+  <ul class="grid">${TOOLS.map(t=>`<li><a class="card" href="#${esc(t.id)}"><div><b>${esc(t.title)}</b><span>${esc(t.summary)}</span></div></a></li>`).join('')}</ul>`:''}
   <h2>LVGL or Arduino GFX?</h2>
   <p>Both can draw these designs. We measured them on the same 4-inch display, drawing the same two screens; LVGL was compared with Arduino GFX plus our own smooth drawing. One test on one display: your board and screens may give different results.</p>
   <div class="scroll"><table><thead><tr><th>Arduino GFX suits you if</th><th>LVGL suits you if</th></tr></thead><tbody>
@@ -213,9 +216,39 @@ function detail(d){
   if(d.id==='fairseas-data-source')$('#src').value='choose';
   const up=()=>{$('#prompt').value=prompt(d);$('#need').innerHTML=need($('#kit').value==='web'||['tablet','phone'].includes($('#board').value))};up();
   ['mode','board','src','kit'].forEach(i=>$('#'+i).onchange=up);
-  $('#copy').onclick=async()=>{const t=$('#prompt');let ok=false;try{await navigator.clipboard.writeText(t.value);ok=true}catch(e){t.focus();t.select();t.setSelectionRange(0,t.value.length);try{ok=document.execCommand('copy')}catch(e){}}$('#said').textContent=ok?'Copied':'Text selected. Press Ctrl+C or Cmd+C to copy'};
+  copyBtn();
 }
-function route(){const id=decodeURIComponent(location.hash.slice(1)),d=DESIGNS.find(x=>x.id===id);if(d){detail(d);scrollTo(0,0);$('h1').focus({preventScroll:true})}else gallery()}
+function toolPrompt(t){return `Help me build a helper for my homemade boat displays: "${t.title}".
+
+${t.summary}
+
+The idea is from FairSeas (license MIT). Its own version, with code: ${t.guide}
+
+WHAT IT SHOULD DO
+${t.build.map(x=>'- '+x).join('\n')}
+
+RULES
+- Never send anything to the NMEA 2000 network, a real autopilot or the engines.
+- Simulated data must be clearly marked, so nobody takes it for real.
+- Do not put Wi-Fi names or passwords in the code.
+- It is for my own network only. Tell me what anyone else on that network could do with it.
+- I may be new to this. List what I need, with versions, and explain step by step how to install, run and stop it.
+
+Ask me about my hardware and anything that is unclear before you start.`}
+function copyBtn(){$('#copy').onclick=async()=>{const t=$('#prompt');let ok=false;try{await navigator.clipboard.writeText(t.value);ok=true}catch(e){t.focus();t.select();t.setSelectionRange(0,t.value.length);try{ok=document.execCommand('copy')}catch(e){}}$('#said').textContent=ok?'Copied':'Text selected. Press Ctrl+C or Cmd+C to copy'}}
+function tool(t){
+  $('#all').hidden=false;document.title=t.title+' · Marine Display Catalog';
+  $('#top').innerHTML=`<h1 tabindex="-1">${esc(t.title)}</h1><p>${esc(t.summary)}</p><p class="mut">${esc(t.where)}</p>`;
+  const use=`${t.warning?`<p class="note">${esc(t.warning)}</p>`:''}<h3>Use it to</h3><ul>${t.uses.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><p><a href="${link(t.guide)}">Full guide, install steps and code</a></p>`;
+  $('#app').innerHTML=`${t.picture?`<div class="detail"><div><img src="${link(t.picture)}" width="480" height="480" alt="${esc(t.pictureAlt)}"></div><div>${use}</div></div>`:use}
+  <h2>Commands</h2><p>${esc(t.commandsNote)}.</p>
+  <div class="scroll"><table><thead><tr><th>Command</th><th>Does</th></tr></thead><tbody>${t.commands.map(([c,w])=>`<tr><td><code>${esc(c)}</code></td><td>${esc(w)}</td></tr>`).join('')}</tbody></table></div>
+  <h2>Make your own version</h2>
+  <textarea id="prompt" aria-label="Prompt" spellcheck="false"></textarea>
+  <div class="bar"><button class="main" id="copy">Copy prompt</button><span id="said" role="status" style="align-self:center"></span></div>`;
+  $('#prompt').value=toolPrompt(t);copyBtn();
+}
+function route(){const id=decodeURIComponent(location.hash.slice(1)),d=DESIGNS.find(x=>x.id===id),t=TOOLS.find(x=>x.id===id);if(t){tool(t);scrollTo(0,0);$('h1').focus({preventScroll:true})}else if(d){detail(d);scrollTo(0,0);$('h1').focus({preventScroll:true})}else{gallery();if(id==='tools'&&$('#tools'))$('#tools').scrollIntoView()}}
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
   if(b.dataset.cat){cat=b.dataset.cat;document.querySelectorAll('[data-cat]').forEach(x=>x.setAttribute('aria-pressed',x===b));grid()}
   if(b.dataset.look){look=b.dataset.look;document.querySelectorAll('[data-look]').forEach(x=>x.setAttribute('aria-pressed',x===b));
@@ -223,7 +256,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
 document.addEventListener('input',e=>{if(e.target.id==='q'){q=e.target.value;grid()}});
 addEventListener('hashchange',route);
 (async()=>{try{
-  const [ids,b,p]=await Promise.all([get('designs/index.json'),get('boards/boards.json'),get('projects.json')]);BOARDS=b;PROJECTS=p;
+  const [ids,b,p,t]=await Promise.all([get('designs/index.json'),get('boards/boards.json'),get('projects.json'),get('tools.json').catch(()=>[])]);BOARDS=b;PROJECTS=p;TOOLS=t;
   const r=await Promise.allSettled(ids.map(async id=>({id,...await get(`designs/${id}/card.json`)})));
   DESIGNS=r.filter(x=>x.status==='fulfilled').map(x=>x.value);missing=r.length-DESIGNS.length;route();
 }catch(e){$('#app').innerHTML='<p class="note">The catalog could not be loaded. Check your connection and reload the page.</p>'}})();
