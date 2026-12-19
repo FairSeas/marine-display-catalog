@@ -107,7 +107,7 @@
       [".\\update-all.ps1 -List", "Show what each display runs"],
       [".\\update-all.ps1 -Bin app.bin", "Update all displays, one after the other"],
       ["http://192.168.1.50/info", "Name, version and state of one display"],
-      ["http://192.168.1.50/log", "Its log"],
+      ["http://192.168.1.50/log", "Its log. Asks for the login if you set your own password"],
       ["http://192.168.1.50/notifications", "Its alerts now and today"],
       ["http://192.168.1.50/setup?name=Helm&screens=1,3,5", "Set the name and choose the screens"]
     ],
@@ -115,7 +115,7 @@
     "build": [
       "On the display, a page /update that takes a new program over Wi-Fi. It needs a login, and shows the progress on the screen.",
       "Use a partition scheme with room for two programs, so that a failed upload leaves the old one working.",
-      "Each display makes its own random password the first time it starts. I can change it over USB only.",
+      "Each display makes its own random password the first time it starts. I can set my own, or remove it again, over USB only. The display's log is open until I set my own.",
       "/info gives the name, version, address and state as JSON, without any secrets and without a login.",
       "/setup changes the name and which screens are shown. It needs the login. The settings are kept after a restart and after an update.",
       "On my computer, a script that updates a list of displays one at a time, and checks that each one comes back with the new version before it goes on."
