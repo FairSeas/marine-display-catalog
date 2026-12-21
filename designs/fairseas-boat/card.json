@@ -18,7 +18,7 @@
     "day": "day.png",
     "night": "night.png"
   },
-  "simulated": true,
+  "simulated": false,
   "data": [
     {
       "label": "Magnetic heading",
@@ -26,7 +26,7 @@
       "unit": "rad"
     },
     {
-      "label": "Magnetic variation, for the small true heading",
+      "label": "Magnetic variation, for the true heading",
       "signalk": "navigation.magneticVariation",
       "unit": "rad, + = east"
     },
@@ -42,8 +42,8 @@
     }
   ],
   "layout": [
-    "Top: a compass card that turns under a fixed boat seen from above. Magnetic heading at the bow, rate of turn under the stern, without a sign.",
-    "Top left, small: true heading, which is magnetic heading plus variation. Leave it out when there is no variation.",
+    "Top: a compass card that turns under a fixed boat seen from above. True heading at the bow (magnetic heading plus variation), the same heading as on the other screens. Rate of turn under the stern, without a sign.",
+    "Top left, small: the magnetic heading, as \"Mag 205°\". While no variation is known, the large number and the card are magnetic and this line says \"Magnetic\".",
     "Top right: a small boat icon, green while the heading arrives and grey when it does not.",
     "Bottom left: heel, the boat seen from behind. With the starboard side down it leans to the right.",
     "Bottom right: pitch, the boat seen from the side with the bow to the right. With the bow up, the mast leans to the left.",
@@ -51,7 +51,7 @@
     "The whole small boat turns with the mast, also five times the real angle, and stops at 17°. The number rides upright at the masthead and shows the real angle."
   ],
   "behavior": [
-    "Numbers: heading, true heading, heel and pitch are whole degrees; yaw is whole degrees per second. Missing values show as --.",
+    "Numbers: true and magnetic heading, heel and pitch are whole degrees; yaw is whole degrees per second. Missing values show as --.",
     "Redraw about 10 times a second while the boat turns, so the card moves smoothly.",
     "Show \"--\" when a value is older than 5 seconds. When no data arrives at all, fade the screen to grey and show a red \"No instrument data\" label.",
     "Three color sets: Normal (light on near-black), Day (black on white) and Night (dim red on black). Swipe up or down to change."
