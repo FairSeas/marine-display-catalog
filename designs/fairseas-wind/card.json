@@ -49,7 +49,9 @@
   "layout": [
     "Compass ring almost as wide as the screen. The heading sits in a small badge at the top.",
     "Wind speed in the middle, large enough to read from the helm.",
-    "Solid blue arrow on the rim for apparent wind, small yellow mark for true wind.",
+    "Solid blue arrow on the rim for apparent wind, a short yellow tick just inside the ring for true wind (orange in Day colors). In the TWS view they swap: the arrow is true wind.",
+    "In the AWS and TWS views the ring is the wind angle from the bow, 0 at the top and 180 at the bottom, numbered every 30 degrees on each side. Close-hauled sectors from 20 to 60 degrees: red to port, green to starboard.",
+    "A black N badge on the ring shows where north is, turning with the heading. Leave it out while there is no heading.",
     "A thin wind speed log across the bottom.",
     "A sail icon in the top right corner shows which sails are up, as the crew has set it. It is grey when the reminder to reef is off. Leave it out if you do not want that."
   ],
