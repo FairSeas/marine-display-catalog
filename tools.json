@@ -5,7 +5,7 @@
     "summary": "A made-up boat for testing at home: wind, depth, position, two engines, an autopilot and faults.",
     "where": "Runs on a Raspberry Pi with Signal K",
     "picture": "https://raw.githubusercontent.com/FairSeas/FairSeas/main/displays/screens/emulator.png",
-    "pictureAlt": "Emulator page on a display, with buttons for mode, wind, current, engines and fault",
+    "pictureAlt": "Emulate tab on a display, with buttons for mode, wind, current, engines, fault and anchor",
     "warning": "Never run it while navigating. Its values look like real ones.",
     "uses": [
       "Try a new screen without leaving the dock.",

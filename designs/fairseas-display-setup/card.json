@@ -1,7 +1,7 @@
 {
-    "title":  "Display setup",
+    "title":  "Settings: Screens",
     "category":  "System",
-    "summary":  "The name of the display, which way it is turned, and which screens it shows.",
+    "summary":  "Choose which screens this display shows, in three groups.",
     "author":  "FairSeas",
     "license":  "MIT",
     "source":  "https://github.com/FairSeas/FairSeas/tree/main/displays",
@@ -19,23 +19,21 @@
     "simulated":  false,
     "data":  [
                  {
-                     "label":  "Name, direction, roles and screens",
+                     "label":  "Screens to show",
                      "signalk":  "not in Signal K: stored on the display",
-                     "unit":  "text, degrees, on or off"
+                     "unit":  "on or off"
                  }
              ],
     "layout":  [
-                   "Top: the name with a Change button, and an amber Turn button with the direction in degrees.",
-                   "Middle: three roles, Navigate, Monitor and Weather, as tiles with a check box.",
-                   "Bottom: one tile with a check box per screen, in two columns. Screens that belong to no chosen role are grey.",
-                   "Back at the top right."
+                   "This is the Screens tab of the Settings screen: the tabs stay at the left and this card fills the rest. Without a Settings screen with tabs, use the whole width and put Back at the top right.",
+                   "Top line: how many screens are on, for example \"8 of 13 screens on this display\".",
+                   "Three groups, Navigate, Monitor and Weather, each with small buttons All, Some and None at the right. The one that fits is blue.",
+                   "In each group one tile per screen, in two columns, with a small copy of that screen's own icon. Chosen tiles are blue with a check mark, the others grey."
                ],
     "behavior":  [
-                     "A role is a group of screens. Tap a role to switch its screens on or off, and tap a screen to hide it.",
-                     "Always keep at least one role and one screen.",
-                     "Tap Turn to rotate the picture 90°. Ask to keep it, and turn back after 10 seconds without an answer, so nobody gets locked out.",
-                     "Tap Change to type a new name with the on-screen keyboard.",
-                     "Use the list of screens you really have. Leave the roles out if you only have a few.",
+                     "Tap a tile to show or hide that screen. All and None switch the whole group. Some only shows that part of the group is on.",
+                     "Always keep at least one screen, and say so when somebody taps the last one.",
+                     "Use the list of screens you really have. Leave the groups out if you only have a few.",
                      "Keep everything after a restart."
                  ]
 }

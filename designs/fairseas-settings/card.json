@@ -1,7 +1,7 @@
 {
     "title":  "Settings",
     "category":  "System",
-    "summary":  "Wi-Fi, the place for the weather and the brightness, always the last screen.",
+    "summary":  "Everything you set on the display, in tabs down the left side. Always the last screen.",
     "author":  "FairSeas",
     "license":  "MIT",
     "source":  "https://github.com/FairSeas/FairSeas/tree/main/displays",
@@ -17,7 +17,7 @@
                      "normal":  "normal.png"
                  },
     "simulated":  false,
-    "pictureNote":  "The picture is a drawing with example names. The FairSeas displays have no Data source button.",
+    "pictureNote":  "The picture shows the Display tab. The guide has pictures of all tabs.",
     "data":  [
                  {
                      "label":  "Wi-Fi name, strength and address",
@@ -36,14 +36,19 @@
                  }
              ],
     "layout":  [
-                   "Top card: the Wi-Fi name, \"Connected\" with the address in green or \"Not connected\" in amber, signal bars and a button to change it.",
-                   "Bottom card: the place used for the weather, its position and time zone, and a button to change it. Leave it out if you show no weather.",
-                   "Right: a tall brightness slider with its value in percent, a bright sun at the top and a dim one at the bottom.",
-                   "Top right: buttons to Data source, where the boat data comes from, and to Display setup. Leave out the ones you do not build."
+                   "Title SETTINGS at the top left and a gear at the top right, like the title and icon of the other screens.",
+                   "Left: a narrow column of tabs, each an icon with a short name: Display, Screens, Units, Alarms, Connect. The open one is lighter with a blue bar at its edge. Leave out the tabs you do not need.",
+                   "Right: one card with a row per setting: icon, name, and the choice or button at the right edge, with thin lines between.",
+                   "Display tab: name with a Change button, a long brightness bar between a dim and a bright sun with its value in percent, colors Normal / Day / Night, rotation in degrees, start screen, and the version at the bottom.",
+                   "Units tab: one row per unit with all choices side by side and the chosen one in blue. Alarms tab: each alarm with its state.",
+                   "Connect tab: the Wi-Fi name with the address in green or \"Not connected\", signal bars and a Change button, and below it where the boat data comes from. If you show weather, add the place with a Change button."
                ],
     "behavior":  [
-                     "Make this the last screen in the row.",
+                     "Make this the last screen in the row. Tap a tab to open it. The tabs stay in place.",
+                     "Hold any screen for a second to get the same brightness bar as a pop-up. Close it 4 seconds after the last touch.",
                      "Change the brightness while the finger slides. Never go below 5%, so the screen can always be read.",
+                     "Tap Rotation to turn the picture 90°. Ask to keep it, and turn back after 10 seconds without an answer, so nobody gets locked out.",
+                     "Tap Change to type a new name with the on-screen keyboard.",
                      "Keep every setting after a restart. Save a few seconds after the last change, and only what has changed.",
                      "Use the same dark colors all the time. No Day and Night colors here."
                  ]
