@@ -60,7 +60,7 @@
     "Tap -10, -1, +1 or +10 to change the course or the wind angle.",
     "Tacking needs a one-second hold, so a wet sleeve cannot do it.",
     "In standby the buttons are dim and do nothing.",
-    "Three color sets: Normal (light on near-black), Day (black on white) and Night (dim red on black). Swipe up or down to change."
+    "Three color sets: Normal (light on near-black), Day (black on white) and Night (dim red on black). Swipe down to change."
   ],
   "note": "Layout only. The FairSeas version talks to a simulator and cannot steer a real autopilot. Controlling a real one is a safety matter: a mistake can turn the boat without warning."
 }

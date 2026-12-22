@@ -65,6 +65,6 @@
     "Remember these choices after a restart.",
     "Show three decimals of a minute (about 2 meters).",
     "Show \"--\" when a value is older than 5 seconds. When no data arrives at all, fade the screen to grey and show a red \"No instrument data\" label.",
-    "Three color sets: Normal (light on near-black), Day (black on white) and Night (dim red on black). Swipe up or down to change."
+    "Three color sets: Normal (light on near-black), Day (black on white) and Night (dim red on black). Swipe down to change."
   ]
 }

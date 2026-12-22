@@ -67,6 +67,6 @@
     "Remember these choices after a restart.",
     "The line at the bottom shows the last 15 minutes, one sample every 10 seconds, newest at the left, with the highest and lowest value marked.",
     "Show \"--\" when a value is older than 5 seconds. When no data arrives at all, fade the screen to grey and show a red \"No instrument data\" label.",
-    "Three color sets: Normal (light on near-black), Day (black on white) and Night (dim red on black). Swipe up or down to change."
+    "Three color sets: Normal (light on near-black), Day (black on white) and Night (dim red on black). Swipe down to change."
   ]
 }

@@ -54,6 +54,6 @@
     "An engine icon in the corner is green while the sensor box reports and grey when it does not.",
     "The sensor box keeps the history, so the graph is complete even on a display that was just switched on.",
     "With more than one box, tap the title to switch between them.",
-    "Three color sets: Normal (light on near-black), Day (black on white) and Night (dim red on black). Swipe up or down to change."
+    "Three color sets: Normal (light on near-black), Day (black on white) and Night (dim red on black). Swipe down to change."
   ]
 }

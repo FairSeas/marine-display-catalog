@@ -76,7 +76,7 @@
     "Alarm too when the GPS position is lost for 15 seconds, because the watch can no longer see the boat.",
     "Another boat coming closer gives an OTHER BOAT alarm with its distance, direction and minutes until it is here. It stays on while that boat is inside its limit and ends once it is outside again. Silence (2 minutes) or Dismiss: Dismiss ends it, and it comes back if the boat gets 10 m closer.",
     "Keep the anchor position through a restart.",
-    "Three color sets: Normal (light on near-black), Day (black on white) and Night (dim red on black). Swipe up or down to change."
+    "Three color sets: Normal (light on near-black), Day (black on white) and Night (dim red on black). Swipe down to change."
   ],
   "note": "A homemade anchor alarm is an extra, not a replacement for an anchor watch. Test it with a simulated drag first."
 }

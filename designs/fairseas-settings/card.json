@@ -37,7 +37,7 @@
              ],
     "layout":  [
                    "Title SETTINGS at the top left and a gear at the top right, like the title and icon of the other screens.",
-                   "Left: a narrow column of tabs, each an icon with a short name: Display, Screens, Units, Alarms, Connect. The open one is lighter with a blue bar at its edge. Leave out the tabs you do not need.",
+                   "Left: a narrow column of tabs, each an icon with a short name: Display, Screens, Units, Alarms, Connect and Emulate (the boat emulator). The open one is lighter with a blue bar at its edge. Leave out the tabs you do not need.",
                    "Right: one card with a row per setting: icon, name, and the choice or button at the right edge, with thin lines between.",
                    "Display tab: name with a Change button, a long brightness bar between a dim and a bright sun with its value in percent, colors Normal / Day / Night, rotation in degrees, start screen, and the version at the bottom.",
                    "Units tab: one row per unit with all choices side by side and the chosen one in blue. Alarms tab: each alarm with its state.",

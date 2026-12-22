@@ -48,7 +48,7 @@
     "Everything is teal while normal. A warning turns only that engine amber, an alarm turns it red.",
     "Tap an engine for a detail page.",
     "Show \"Off\" only when the engine reports 0 rpm. Missing data must show \"--\", never look like a stopped engine.",
-    "Three color sets: Normal (light on near-black), Day (black on white) and Night (dim red on black). Swipe up or down to change."
+    "Three color sets: Normal (light on near-black), Day (black on white) and Night (dim red on black). Swipe down to change."
   ],
   "note": "Read engine data only. Keep the original engine panel and its alarms."
 }
