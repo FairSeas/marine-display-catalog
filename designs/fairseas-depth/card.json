@@ -34,7 +34,7 @@
   "behavior": [
     "Numbers: depth keeps one decimal below 10 and is whole from 10, in meters and in feet (6.6, 10, 31). The alarm limit and the highest and lowest values on the log are written the same way. Missing depth shows as --.",
     "Tap the title to change the unit: meters and feet.",
-    "Tap the bell to set the alarm depth with a slider from 0.1 to 10 meters. All the way to the left is off.",
+    "Tap the bell to set the alarm depth, from 0.1 to 10 meters, with a sideways slider: the number stands in the middle, the scale moves with the finger, sliding left gives more and right gives less. Below the smallest value it says Off.",
     "Tap \"Log\" or \"15:00\" to hide or show the line at the bottom.",
     "Remember these choices after a restart.",
     "Alarm when the depth is less than the limit. Clear it only after 10 seconds at 0.3 meters deeper than the limit, so it does not flicker.",

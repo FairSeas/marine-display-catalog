@@ -35,7 +35,7 @@ laptop. The catalog page lists these and more, with commands and a prompt for ea
 |---|---|
 | `designs/` | One folder per design: `card.json` and its pictures |
 | `boards/` | Notes on display hardware |
-| `tools.json` | Helpers for testing and control: boat emulator, screen mirror, pictures, Wi-Fi update, health check |
+| `tools.json` | Helpers for testing and control: boat emulator, screen mirror, pictures, Wi-Fi update, anchor alarm, health check |
 | `projects.json` | Links to similar projects by others |
 | `index.html` | The catalog page. No build step |
 

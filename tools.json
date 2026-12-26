@@ -131,6 +131,42 @@
     ]
   },
   {
+    "id": "tool-anchor-alarm",
+    "title": "Anchor alarm on the Pi",
+    "summary": "An anchor watch that goes on when Signal K stops, with a page to set it up and a warning for boats close by.",
+    "where": "Runs on a Raspberry Pi, next to Signal K",
+    "picture": "https://raw.githubusercontent.com/FairSeas/FairSeas/main/pi/anchor-alarm/pictures/page.jpg",
+    "pictureAlt": "The anchor page with the swing plot, alarm distance, boat measurements and checks",
+    "warning": "Tested with simulated and recorded data, not yet on a boat at anchor. It does not replace an anchor watch by the crew.",
+    "uses": [
+      "Keep watching when Signal K stops, after a crash or after a power cut.",
+      "Drop the anchor and set the rode from a phone or tablet on board.",
+      "Get a warning when another boat with AIS comes too close."
+    ],
+    "commandsNote": "On the Pi, for example through ssh",
+    "commands": [
+      ["systemctl status fairseas-anchord", "See if the watch runs"],
+      ["journalctl -u fairseas-anchord -f", "Follow its log"],
+      ["curl http://localhost:3012/state", "Everything the watch knows"],
+      ["curl -X POST http://localhost:3012/silence", "Silence for 2 minutes"]
+    ],
+    "guide": "https://github.com/FairSeas/FairSeas/blob/main/pi/anchor-alarm/README.md",
+    "build": [
+      "Two parts: a small Node.js program without extra packages that keeps the watch, and a Signal K plugin with the page. The watch must not need Signal K: it reads the GPS straight from the network and runs as its own service.",
+      "Alarm when the boat is outside the alarm distance for 5 seconds in a row. Clear it after 10 seconds back inside. Alarm too when the position is gone for 15 seconds. Silence lasts 2 minutes, and a new alarm sounds at once.",
+      "Alarm distance from the rode: the square root of (rode² − (depth + bow height)²), plus the distance from the GPS to the bow and a margin. Without a depth, use 0, which gives the longest reach. Without a rode, use a fixed distance.",
+      "The program never moves the anchor mark by itself. Only a person can drop, move or raise the anchor. A calculated better spot is a suggestion that I accept or refuse.",
+      "Save the anchor on every change, in a new file that then replaces the old one, and keep the one before. After a restart go on at once, and sound again if the alarm was on. If the saved anchor is a day old and far away, ask me instead of alarming.",
+      "Start it with the Pi, restart it after a crash, and let a watchdog restart it when it hangs. Use a clock that does not jump for all timers: the Pi has no clock of its own.",
+      "Tell the displays every 2 seconds that the watch is alive and what it sees. If that stops, each display uses its own check.",
+      "The page shows the circle, the boat and its track, rode, depth, scope and alarm distance, and a list to check before you sleep: the watch runs, the position is fresh, the anchor is saved. Hold a button for 2 seconds to raise the anchor.",
+      "Boats close by, from AIS in Signal K: learn the area each boat swings in, and warn when one that lay still comes closer and will soon be within 4 times my boat's length. Never write the other boat's name in a message.",
+      "Reading may be open on my own network. Changing the anchor needs a login. The local commands answer only on the Pi itself.",
+      "Never run two anchor watches at the same time. Tell me what to switch off first.",
+      "Include tests with a made-up boat: swinging, dragging, lost GPS, a restart during an alarm and a damaged file."
+    ]
+  },
+  {
     "id": "tool-signalk-health",
     "title": "Signal K health check",
     "summary": "Restarts Signal K by itself if it hangs, so the displays get their data back.",

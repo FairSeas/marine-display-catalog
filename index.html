@@ -180,6 +180,7 @@ ${d.note?`\nIMPORTANT\n- ${d.note}\n`:''}
 RULES
 - Only read from the boat. Never send anything to the NMEA 2000 network, the autopilot or the engines.
 - Missing or old data must be clearly visible. Never keep showing an old value as if it were current.
+- Check the time stamp of every value, also right after connecting: a server can first send values that are hours old.
 - Show numbers exactly as the Numbers line under BEHAVIOR says: decimals, rounding and dashes for missing data.
 - Redraw only the parts of the screen that changed, so the screen stays smooth and quick.
 - Do not put Wi-Fi names or passwords in the code. Let me enter them on the display or on a setup page, and keep them after a restart.

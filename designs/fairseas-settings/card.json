@@ -39,14 +39,14 @@
                    "Title SETTINGS at the top left and a gear at the top right, like the title and icon of the other screens.",
                    "Left: a narrow column of tabs, each an icon with a short name: Display, Screens, Units, Alarms, Connect and Emulate (the boat emulator). The open one is lighter with a blue bar at its edge. Leave out the tabs you do not need.",
                    "Right: one card with a row per setting: icon, name, and the choice or button at the right edge, with thin lines between.",
-                   "Display tab: name with a Change button, a long brightness bar between a dim and a bright sun with its value in percent, colors Normal / Day / Night, rotation in degrees, start screen, and the version at the bottom.",
+                   "Display tab: name with a Change button, a wide brightness slider with its value in percent in the middle, colors Normal / Day / Night, rotation in degrees, start screen, and the version at the bottom.",
                    "Units tab: one row per unit with all choices side by side and the chosen one in blue. Alarms tab: each alarm with its state.",
                    "Connect tab: the Wi-Fi name with the address in green or \"Not connected\", signal bars and a Change button, and below it where the boat data comes from. If you show weather, add the place with a Change button."
                ],
     "behavior":  [
                      "Make this the last screen in the row. Tap a tab to open it. The tabs stay in place.",
-                     "Hold any screen for a second to get the same brightness bar as a pop-up. Close it 4 seconds after the last touch.",
-                     "Change the brightness while the finger slides. Never go below 5%, so the screen can always be read.",
+                     "Hold any screen for a second to get the same brightness slider as a pop-up. Close it 4 seconds after the last touch.",
+                     "Change the brightness while the finger slides. The scale moves with the finger under a fixed number: left gives more, right gives less. Never go below 5%, so the screen can always be read.",
                      "Tap Rotation to turn the picture 90°. Ask to keep it, and turn back after 10 seconds without an answer, so nobody gets locked out.",
                      "Tap Change to type a new name with the on-screen keyboard.",
                      "Keep every setting after a restart. Save a few seconds after the last change, and only what has changed.",
