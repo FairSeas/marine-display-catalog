@@ -39,12 +39,18 @@
       "label": "Rate of turn",
       "signalk": "navigation.rateOfTurn",
       "unit": "rad/s, + = turning to starboard"
+    },
+    {
+      "label": "Compass disturbed",
+      "signalk": "navigation.compass.disturbed (from the FairSeas plugin fairseas-gnss, not a standard path)",
+      "unit": "1 = something magnetic is near, 0 = fine"
     }
   ],
   "layout": [
     "Top: a compass card that turns under a fixed boat seen from above. True heading at the bow (magnetic heading plus variation), the same heading as on the other screens. Rate of turn under the stern, without a sign.",
+    "N, E, S and W sit centered on the ring line, N in a round badge, with a short bar inside each. Between them a number every 30 degrees, left out near the large heading.",
     "Top left, small: the magnetic heading, as \"Mag 205°\". While no variation is known, the large number and the card are magnetic and this line says \"Magnetic\".",
-    "Top right: a small boat icon, green while the heading arrives and grey when it does not.",
+    "Top right: a small compass icon. Green: the heading is good. Orange, with the word \"Disturbed\" top left instead of the magnetic heading: something magnetic is near the compass, or it needs a new calibration, so the heading may be wrong. Grey: no heading.",
     "Bottom left: heel, the boat seen from behind. With the starboard side down it leans to the right.",
     "Bottom right: pitch, the boat seen from the side with the bow to the right. With the bow up, the mast leans to the left.",
     "Half-circle scales to 15°, with a mark every 5°. The scale is enlarged five times, so 15° sits at 75° on the arc.",
@@ -52,6 +58,7 @@
   ],
   "behavior": [
     "Numbers: true and magnetic heading, heel and pitch are whole degrees; yaw is whole degrees per second. Missing values show as --.",
+    "The compass counts as disturbed when the magnetic field it measures is more than 25% stronger or weaker than the earth's field at that place for 3 seconds. It is good again within 20% for 3 seconds.",
     "Redraw about 10 times a second while the boat turns, so the card moves smoothly.",
     "Show \"--\" when a value is older than 5 seconds. When no data arrives at all, fade the screen to grey and show a red \"No instrument data\" label.",
     "Three color sets: Normal (light on near-black), Day (black on white) and Night (dim red on black). Swipe down to change."

@@ -47,8 +47,11 @@
     }
   ],
   "layout": [
-    "A wind ring with a red port and a green starboard close-hauled sector.",
-    "The wind angle in the middle, colored by side.",
+    "For wind angle: a ring with 0 at the bow and 180 at the bottom, numbered every 30 degrees on each side. Close-hauled sectors from 35 to 65 degrees, red to port and green to starboard. That suits a cruising catamaran; most single-hulled boats point higher.",
+    "Two solid triangles on that ring point inward from where the wind comes: a large blue A for apparent wind, across the ring with its letter just outside, and a small yellow T for true wind (orange in Day colors), inside the ring with its letter on it. A short white line inside the ring marks the wind angle the pilot holds (black in Day colors).",
+    "For heading: a compass that turns with the boat, with N, E, S and W centered on the ring line and no wind arrows. A small white triangle inside the ring marks the heading the pilot holds (black in Day colors).",
+    "The boat's heading in a badge at the top of the ring, and a round N badge on the ring where north is.",
+    "The held wind angle in the middle, red to port and green to starboard, or the held heading. In standby it is the actual value, in grey.",
     "Four large buttons: -10, -1, +1 and +10.",
     "A ship's wheel icon in the top right corner: green while the pilot steers, grey in standby.",
     "Tack buttons at the sides. Only the one that makes sense is lit."

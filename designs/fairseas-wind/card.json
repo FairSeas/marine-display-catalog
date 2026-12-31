@@ -49,9 +49,11 @@
   "layout": [
     "Compass ring almost as wide as the screen. The heading sits in a small badge at the top.",
     "Wind speed in the middle, large enough to read from the helm.",
-    "Solid blue arrow on the rim for apparent wind, a short yellow tick just inside the ring for true wind (orange in Day colors). In the TWS view they swap: the arrow is true wind.",
-    "In the AWS and TWS views the ring is the wind angle from the bow, 0 at the top and 180 at the bottom, numbered every 30 degrees on each side. Close-hauled sectors from 20 to 60 degrees: red to port, green to starboard.",
-    "A black N badge on the ring shows where north is, turning with the heading. Leave it out while there is no heading.",
+    "Two solid triangles on the ring point inward from where the wind comes: A in blue for apparent wind, T in yellow for true wind (orange in Day colors). The wind of the chosen view is the large one. It lies across the ring, 56 pixels long and 44 wide, with its letter just outside the ring. The other is small, 25 pixels long and 28 wide, inside the ring and tight to it, with its letter on it. A is large in AWS and HDG, T in TWS. CMP has only the large T.",
+    "In the AWS and TWS views the ring is the wind angle from the bow, 0 at the top and 180 at the bottom, numbered every 30 degrees on each side. Close-hauled sectors from 35 to 65 degrees: red to port, green to starboard. That suits a cruising catamaran; most single-hulled boats point higher, for example 20 to 60.",
+    "A round N badge sits on the ring and shows where north is, turning with the heading (dark letter on white, white on black in Day colors). Leave it out while there is no heading.",
+    "In HDG and CMP the ring is a compass with a number every 30 degrees. N, E, S and W sit centered on the ring line, N in its badge, with a short bar between each letter and its number.",
+    "Draw in this order: the ring with its numbers, the large arrow, the small arrow, the letters N, E, S and W, the heading badge, and last the letter of the large arrow. Then everything stays readable when they meet.",
     "A thin wind speed log across the bottom.",
     "A sail icon in the top right corner shows which sails are up, as the crew has set it. It is grey when the reminder to reef is off. Leave it out if you do not want that."
   ],

@@ -59,7 +59,8 @@
   "layout": [
     "A dashed red circle for the alarm radius with the anchor in the middle.",
     "The boat drawn to its heading, its recent track and a line to the anchor with the distance.",
-    "Arrows on the rim for wind and current, each with its speed.",
+    "Two solid triangles on the alarm circle point inward from where the wind and the water come: a large yellow T for true wind (orange in Day colors), across the circle with its letter just outside, and a small blue-green C for current, inside the circle with its letter on it. Each has its speed beside it, on opposite sides. In Night colors both are red. Show C only when the current is strong enough to hold the boat.",
+    "N, E, S and W sit on the alarm circle, N in a round badge.",
     "Bottom row: rode length, scope and depth. Scope is the rode divided by the depth plus the bow's height above the water.",
     "Other boats close by, when a server follows them on AIS: small hulls to their heading, green at their place, yellow on the move, red coming closer with its distance, grey outlines when no longer heard. Leave them out without AIS.",
     "An anchor icon in the top right corner: green while the anchor is down, red during an alarm, grey when it is up."
