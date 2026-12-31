@@ -154,7 +154,7 @@
     "build": [
       "Two parts: a small Node.js program without extra packages that keeps the watch, and a Signal K plugin with the page. The watch must not need Signal K: it reads the GPS straight from the network and runs as its own service.",
       "Alarm when the boat is outside the alarm distance for 5 seconds in a row. Clear it after 10 seconds back inside. Alarm too when the position is gone for 15 seconds. Silence lasts 2 minutes, and a new alarm sounds at once.",
-      "Alarm distance from the rode: the square root of (rode² − (depth + bow height)²), plus the distance from the GPS to the bow and a margin. Without a depth, use 0, which gives the longest reach. Without a rode, use a fixed distance.",
+      "Alarm distance from the rode: the rode plus 20%, and always at least 5 meters more than the farthest the GPS can get from the anchor, which is the square root of (rode² − (depth + bow height)²) plus the distance from the GPS to the bow. Without a depth, use 0, which gives the longest reach. Without a rode, use a fixed distance.",
       "The program never moves the anchor mark by itself. Only a person can drop, move or raise the anchor. A calculated better spot is a suggestion that I accept or refuse.",
       "Save the anchor on every change, in a new file that then replaces the old one, and keep the one before. After a restart go on at once, and sound again if the alarm was on. If the saved anchor is a day old and far away, ask me instead of alarming.",
       "Start it with the Pi, restart it after a crash, and let a watchdog restart it when it hangs. Use a clock that does not jump for all timers: the Pi has no clock of its own.",
