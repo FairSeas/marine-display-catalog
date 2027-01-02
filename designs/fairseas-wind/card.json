@@ -61,6 +61,7 @@
     "Four views: tap the letters inside the ring for AWS, TWS, HDG or CMP.",
     "Tap the title for kts, km/h, mph or m/s.",
     "The last 15 minutes as a line along the bottom.",
+    "Red and green sectors are set for a catamaran (35 to 65 degrees). For a monohull, use about 20 to 60.",
     "A reminder to reef, based on the sails you have set."
   ],
   "layout": [
@@ -68,7 +69,7 @@
     "What each view shows. AWS: apparent speed and log, large A, ring from the bow. TWS: true speed and log, large T, ring from the bow. HDG: apparent speed and log, large A, compass with the heading at the top. CMP: true speed and log, large T, compass with north at the top. The view's letters and the log are blue in AWS and yellow in TWS and CMP. In HDG the letters have the color of the large number and the log is blue.",
     "Wind speed in the middle, large enough to read from the helm.",
     "Two solid triangles on the ring point inward from where the wind comes: A in blue for apparent wind, T in yellow for true wind (orange in Day colors). The wind of the chosen view is the large one. It lies across the ring, 56 pixels long and 44 wide, with its letter just outside the ring. The other is small, 25 pixels long and 28 wide, inside the ring and tight to it, with its letter on it. Both have a thin edge in the background color, so they stay apart from each other and from the sectors. A is large in AWS and HDG, T in TWS. CMP has only the large T.",
-    "In the AWS and TWS views the ring is the wind angle from the bow, 0 at the top and 180 at the bottom, numbered every 30 degrees on each side. Close-hauled sectors from 35 to 65 degrees, 18 pixels deep from the ring inward: red to port, green to starboard. That suits a cruising catamaran; most single-hulled boats point higher, for example 20 to 60.",
+    "In the AWS and TWS views the ring is the wind angle from the bow, 0 at the top and 180 at the bottom, numbered every 30 degrees on each side. Close-hauled sectors from 35 to 65 degrees, 18 pixels deep from the ring inward: red to port, green to starboard. That suits a cruising catamaran; most single-hulled boats point higher. Ask me whether I have a catamaran or a single-hulled boat, and set the sectors to match: 35 to 65 or 20 to 60 degrees.",
     "A round N badge sits on the ring and shows where north is, turning with the heading (dark letter on white, white on black in Day colors). Leave it out while there is no heading.",
     "In HDG and CMP the ring is a compass with a number every 30 degrees. N, E, S and W sit centered on the ring line, N in its badge, with a bar of 8 pixels between each letter and its number.",
     "Draw in this order: the log, the ring with its numbers, the large arrow, the small arrow, the letters N, E, S and W, the heading badge, and last the letter of the large arrow. Then everything stays readable when they meet.",
