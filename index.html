@@ -38,6 +38,8 @@ button[aria-pressed=true],button.main{background:var(--acc);color:var(--acctx);b
 .card span{font-size:14px;color:var(--mut)}
 .detail{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:32px;margin-top:16px}
 .detail>div:first-child img{width:100%;height:auto;border-radius:12px;border:1px solid var(--line);display:block}
+.views{display:grid;grid-template-columns:repeat(2,minmax(0,220px));gap:14px;list-style:none;margin:0;padding:0}
+.views img{display:block;width:100%;height:auto;border-radius:12px;border:1px solid var(--line)}
 @media (max-width:760px){.detail{grid-template-columns:minmax(0,1fr)}}
 ul{margin:0 0 12px;padding-left:20px}
 .scroll{overflow-x:auto}
@@ -154,7 +156,7 @@ function prompt(d){
 ${d.summary}
 
 The design is from the Marine Display Catalog (by ${d.author}, license ${d.license}): ${d.source}
-I am attaching a picture of it. Match the picture where this text leaves something open.
+${d.guide?`How the original works: ${d.guide}\n`:''}${d.views?`I am attaching pictures of it: ${['the main one',...d.views.map(v=>v.title)].join(', ')}. Match them where`:'I am attaching a picture of it. Match the picture where'} this text leaves something open.
 
 MY HARDWARE
 - Display: ${size}
@@ -171,7 +173,7 @@ ${list(d.behavior)}
 
 IN THE PICTURE
 - Edges, needles, rings and text are smooth (anti-aliased), with no jagged steps. Match that look.
-- An orange "SIM" badge marks simulated data. Show it only then.
+- An orange "SIM" badge (dim red in Night colors) marks simulated data. Show it only then.
 - A row of small dots at the bottom shows which of several screens is open. If you build several, swipe left or right to change. Leave the dots out if you build only one.
 
 DATA (names and units as in Signal K; convert the units for showing)
@@ -180,7 +182,7 @@ ${d.note?`\nIMPORTANT\n- ${d.note}\n`:''}
 RULES
 - Only read from the boat. Never send anything to the NMEA 2000 network, the autopilot or the engines.
 - Missing or old data must be clearly visible. Never keep showing an old value as if it were current.
-- Check the time stamp of every value, also right after connecting: a server can first send values that are hours old.
+- Check how old every value is, without depending on internet time: many boats have none.${$('#src').value==='signalk'||$('#src').value==='choose'?` Right after connecting, a Signal K server can send values that are hours old. Compare their time stamps with the server's own time, which is in its first message, and leave out old ones. After that, count the age from when a value arrives. Subscribe with policy "instant", because the default policy repeats old values.`:' Count the age from when a value arrives.'}
 - Show numbers exactly as the Numbers line under BEHAVIOR says: decimals, rounding and dashes for missing data.
 - Redraw only the parts of the screen that changed, so the screen stays smooth and quick.
 - Do not put Wi-Fi names or passwords in the code. Let me enter them on the display or on a setup page, and keep them after a restart.
@@ -194,7 +196,11 @@ function detail(d){
   if(!d.pictures[look])look='normal';
   const ls=Object.keys(LOOK).filter(l=>d.pictures[l]);
   $('#top').innerHTML=`<h1 tabindex="-1">${esc(d.title)}</h1><p>${esc(d.summary)}</p>`;
-  const bd=BOARDS.find(b=>b.id===d.board);
+  const bd=BOARDS.find(b=>b.id===d.board),short=!!d.highlights;
+  const views=d.views?`<h3>Other views</h3><ul class="views">${d.views.map(v=>`<li><img loading="lazy" src="designs/${esc(d.id)}/${esc(v.file)}" width="480" height="480" alt="${esc(d.title)} screen, ${esc(v.title)}"><b>${esc(v.title)}</b><br><a href="designs/${esc(d.id)}/${esc(v.file)}" download="${esc(d.id)}-${esc(v.file)}">Save</a></li>`).join('')}</ul>`:'';
+  const full=`<h3>Layout</h3><ul>${d.layout.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
+    <h3>Behavior</h3><ul>${d.behavior.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
+    <h3>Data</h3><div class="scroll"><table><thead><tr><th>Value</th><th>Signal K</th><th>Unit</th></tr></thead><tbody>${d.data.map(x=>`<tr><td>${esc(x.label)}</td><td><code>${esc(x.signalk)}</code></td><td>${esc(x.unit)}</td></tr>`).join('')}</tbody></table></div>`;
   $('#app').innerHTML=`<div class="detail"><div>
     <img id="big" src="${esc(pic(d,look))}" width="480" height="480" alt="${esc(d.title)} screen">
     ${ls.length>1?`<div class="bar" role="group" aria-label="Colors">${ls.map(l=>`<button data-look="${l}" aria-pressed="${l===look}">${LOOK[l]}</button>`).join('')}</div>`:'<br>'}
@@ -202,18 +208,18 @@ function detail(d){
     ${d.guide?`<p><a href="${link(d.guide)}">How to use this screen</a></p>`:''}
   </div><div>
     ${d.note?`<p class="note">${esc(d.note)}</p>`:''}
-    <h3>Layout</h3><ul>${d.layout.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
-    <h3>Behavior</h3><ul>${d.behavior.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
-    <h3>Data</h3><div class="scroll"><table><thead><tr><th>Value</th><th>Signal K</th><th>Unit</th></tr></thead><tbody>${d.data.map(x=>`<tr><td>${esc(x.label)}</td><td><code>${esc(x.signalk)}</code></td><td>${esc(x.unit)}</td></tr>`).join('')}</tbody></table></div>
+    ${short?`<h3>At a glance</h3><ul>${d.highlights.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>${views}`:full+views}
   </div></div>
   <h2>Make your own version</h2>
+  ${short?'<p>Choose your setup, then paste the prompt and the pictures into your assistant. Paste the prompt, not a link to this page: the prompt has all the details.</p>':''}
   <div class="opts"><label>Start with<select id="mode"><option value="new">New display: erase what's on it</option><option value="add">Add a screen: keep what's on it</option></select></label>
   <label>Display<select id="board">${BOARDS.map(b=>`<option value="${esc(b.id)}"${b.id===d.board?' selected':''}>${esc(b.name)}</option>`).join('')}</select></label>
   <label>Data source<select id="src"><option value="signalk">Signal K</option><option value="n2k">NMEA 2000 (CAN)</option><option value="nmea0183">NMEA 0183 over Wi-Fi</option><option value="choose">Choose on the display</option></select></label>
   <label>Graphics<select id="kit"><option value="any">Let the assistant suggest</option><option value="lvgl">LVGL</option><option value="gfx">Arduino_GFX</option><option value="web">Web page</option></select></label></div>
   <details><summary>What you need</summary><div id="need"></div></details>
   <textarea id="prompt" aria-label="Prompt" spellcheck="false"></textarea>
-  <div class="bar"><button class="main" id="copy">Copy prompt</button><a href="${esc(pic(d,look))}" download="${esc(d.id)}.png" id="dl" style="align-self:center">Save the picture</a><span id="said" role="status" style="align-self:center"></span></div>`;
+  <div class="bar"><button class="main" id="copy">Copy prompt</button><a href="${esc(pic(d,look))}" download="${esc(d.id)}-${look}.png" id="dl" style="align-self:center">Save the picture</a>${ls.length>1?`<span class="mut" style="align-self:center">Saves <span id="dlw">${LOOK[look]}</span>. Choose Day or Night above the picture to save those too.</span>`:''}<span id="said" role="status" style="align-self:center"></span></div>`;
+  if(short)$('#app').insertAdjacentHTML('beforeend',`<details><summary>All details (included in the prompt)</summary>${full}</details>`);
   if(d.id==='fairseas-data-source')$('#src').value='choose';
   const up=()=>{$('#prompt').value=prompt(d);$('#need').innerHTML=need($('#kit').value==='web'||['tablet','phone'].includes($('#board').value))};up();
   ['mode','board','src','kit'].forEach(i=>$('#'+i).onchange=up);
@@ -253,7 +259,7 @@ function route(){const id=decodeURIComponent(location.hash.slice(1)),d=DESIGNS.f
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
   if(b.dataset.cat){cat=b.dataset.cat;document.querySelectorAll('[data-cat]').forEach(x=>x.setAttribute('aria-pressed',x===b));grid()}
   if(b.dataset.look){look=b.dataset.look;document.querySelectorAll('[data-look]').forEach(x=>x.setAttribute('aria-pressed',x===b));
-    const d=DESIGNS.find(x=>x.id===decodeURIComponent(location.hash.slice(1)));if(d){$('#big').src=pic(d,look);$('#dl').href=pic(d,look)}else grid()}});
+    const d=DESIGNS.find(x=>x.id===decodeURIComponent(location.hash.slice(1)));if(d){$('#big').src=pic(d,look);$('#dl').href=pic(d,look);$('#dl').download=`${d.id}-${look}.png`;if($('#dlw'))$('#dlw').textContent=LOOK[look]}else grid()}});
 document.addEventListener('input',e=>{if(e.target.id==='q'){q=e.target.value;grid()}});
 addEventListener('hashchange',route);
 (async()=>{try{

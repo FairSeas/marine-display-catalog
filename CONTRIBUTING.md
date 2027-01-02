@@ -24,6 +24,8 @@ Not used to GitHub? Open an issue with your pictures and a short description ins
 | `screen` | Width and height in pixels, shape (`square`, `round`, `wide` or `tall`) and size in inches |
 | `board` | An `id` from `boards/boards.json`, or `other` |
 | `pictures` | File names. Leave out `day` and `night` if you don't have them |
+| `highlights` | Optional: three to five short lines for people. The page then folds `layout`, `behavior` and `data` away; the prompt still has everything |
+| `views` | Optional: pictures of other views of the same screen, each with `file` and `title` |
 | `simulated` | `true` if the pictures show simulated boat data |
 | `pictureNote` | Optional, such as "The picture is a drawing with example names." |
 | `data` | Each value with its [Signal K path](https://signalk.org/specification/1.8.2/doc/vesselsBranch.html) and unit. Say which way is positive, such as `rad, + = starboard`. List everything the picture shows |

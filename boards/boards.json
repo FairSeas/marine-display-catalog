@@ -3,6 +3,8 @@
     "notes": [
       "ESP32-S3 with 16 MB flash and PSRAM. Arduino: board ESP32S3 Dev Module, flash size 16MB, partition scheme 16M Flash (3MB APP / 9.9MB FATFS), PSRAM set to OPI PSRAM, USB CDC On Boot disabled",
       "Screen: ST7701. The pins and timing are in GFX Library for Arduino, device definition ESP32_4848S040_86BOX_GUITION. Backlight: GPIO 38",
+      "Use an 8 MHz screen clock and a bounce buffer of 480 * 20, not the 12 MHz and no buffer in that definition: the picture is steadier",
+      "The definition turns the picture a quarter (rotation 1). Set rotation 0: then the touch x and y match the picture",
       "Touch: GT911 on I2C, SDA GPIO 19, SCL GPIO 45, address 0x5D (some 0x14). The interrupt and reset pins are not used",
       "Draw to a canvas in PSRAM and copy only the strips that changed",
       "Arduino sketch: put your own struct types in a separate .h file, or it may not compile"
