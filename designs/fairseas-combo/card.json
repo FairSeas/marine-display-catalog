@@ -32,7 +32,7 @@
     },
     {
       "label": "True wind angle",
-      "signalk": "environment.wind.angleTrueWater",
+      "signalk": "environment.wind.angleTrueWater (if missing, work out the true wind from the apparent wind and navigation.speedThroughWater)",
       "unit": "rad, + = starboard"
     },
     {
@@ -42,7 +42,7 @@
     },
     {
       "label": "Heading",
-      "signalk": "navigation.headingTrue",
+      "signalk": "navigation.headingTrue (if missing: navigation.headingMagnetic plus navigation.magneticVariation)",
       "unit": "rad"
     },
     {
@@ -52,33 +52,38 @@
     },
     {
       "label": "Depth",
-      "signalk": "environment.depth.belowTransducer",
+      "signalk": "environment.depth.belowKeel (if missing: environment.depth.belowTransducer)",
       "unit": "m"
     }
   ],
   "layout": [
-    "Upper two thirds: the compass ring with the wind speed in the middle and two wind arrows on the ring.",
-    "Two solid triangles on the ring point inward from where the wind comes: A in blue for apparent wind, T in yellow for true wind (orange in Day colors). The wind of the chosen view is the large one. It lies across the ring, 56 pixels long and 44 wide, with its letter just outside the ring. The other is small, 25 pixels long and 28 wide, inside the ring and tight to it, with its letter on it. A is large in AWS and HDG, T in TWS.",
-    "In the AWS and TWS views the ring is the wind angle from the bow, 0 at the top and 180 at the bottom, numbered every 30 degrees on each side. Close-hauled sectors from 35 to 65 degrees: red to port, green to starboard. That suits a cruising catamaran; most single-hulled boats point higher, for example 20 to 60.",
+    "Upper two thirds: the compass ring, 300 pixels across, with the wind speed in the middle and two wind arrows on the ring.",
+    "What each view shows. AWS: apparent wind speed, large A, ring from the bow. TWS: true wind speed, large T, ring from the bow. HDG: apparent wind speed, large A, compass with the heading at the top. In all three the heading sits in a small badge at the top. In AWS and TWS it replaces the 0 there. The view's letters are blue in AWS, yellow in TWS, and in HDG they have the color of the large number.",
+    "Two solid triangles on the ring point inward from where the wind comes: A in blue for apparent wind, T in yellow for true wind (orange in Day colors). The wind of the chosen view is the large one. It lies across the ring, 56 pixels long and 44 wide, with its letter just outside the ring. The other is small, 25 pixels long and 28 wide, inside the ring and tight to it, with its letter on it. Both have a thin edge in the background color, so they stay apart from each other and from the sectors. A is large in AWS and HDG, T in TWS.",
+    "In the AWS and TWS views the ring is the wind angle from the bow, 0 at the top and 180 at the bottom, numbered every 30 degrees on each side. Close-hauled sectors from 35 to 65 degrees, 18 pixels deep from the ring inward: red to port, green to starboard. That suits a cruising catamaran; most single-hulled boats point higher. Ask me whether I have a catamaran or a single-hulled boat, and set the sectors to match: 35 to 65 or 20 to 60 degrees.",
     "A round N badge sits on the ring and shows where north is, turning with the heading (dark letter on white, white on black in Day colors). Leave it out while there is no heading.",
-    "In HDG the ring is a compass with a number every 30 degrees. N, E, S and W sit centered on the ring line, N in its badge, with a short bar between each letter and its number.",
+    "In HDG the ring is a compass with a number every 30 degrees. N, E, S and W sit centered on the ring line, N in its badge, with a bar of 8 pixels between each letter and its number.",
     "Draw in this order: the ring with its numbers, the large arrow, the small arrow, the letters N, E, S and W, the heading badge, and last the letter of the large arrow. Then everything stays readable when they meet.",
     "Lower third: speed on the left, depth on the right, split by a thin line.",
     "The small names above the numbers carry the units.",
-    "A sail icon in the top right corner shows which sails are up, as the crew has set it. It is grey when the reminder to reef is off. Leave it out if you do not want that."
+    "A sail icon in the top right corner shows which sails are up, as the crew has set it. It goes from pale yellow at full sail to red at No main, is dim red in Night colors, and is grey when the reminder to reef is off. Leave it out if you do not want that.",
+    "Colors as Normal / Day / Night. Background #0b111c / #ffffff / #000000. Large number #f2f6fb / #000000 / #c81a10. Ring numbers and long ticks #a9b8cb / #374151 / #7a1008. Ring line #343c4a / #9aa3b0 / #3c0804. A #5cb8ff / #0b5ec4 / #a01610. T #ffd23c / #b8740a / #b01a10. Port sector #e24b4a / #d42a1e / #7a1008. Starboard sector #3fb950 / #16903a / #4a0a05. In Night colors everything is dim red, also the SIM badge."
   ],
   "behavior": [
     "Numbers: Wind speed is a whole number in kts, km/h and mph; in m/s it keeps one decimal below 10 (6.7) and is whole from 10. Boat speed and depth keep one decimal below 10 and are whole from 10 (5.4, 12; 6.6, 31 ft). A boat standing still shows 0, not 0.0. Missing values show as --.",
     "Tap the title to change the wind unit: kts, km/h, mph and m/s.",
     "Tap the letters inside the ring to change the view: AWS (apparent wind), TWS (true wind), HDG (compass that turns with the boat).",
     "Tap the speed to change its unit: kts, mph and km/h. Tap the depth for meters and feet.",
-    "Tap the sail icon to choose which sails are up and to turn the reminder to reef on or off.",
-    "Reef alarm: the display can't see the sails, so it compares the sail plan the crew has set with the apparent wind. Default limits in kts of apparent wind, upwind (wind forward of about 100 degrees) / downwind: Reef 1, genoa 2/3 at 18 / 15; Reef 2, genoa 1/2 at 25 / 20; Reef 3, genoa 1/3 at 30 / 25; Reef 3, genoa 1/5 at 35 / 30; No main, genoa 1/10 at 40 / 35. These are for a Lucia 40 catamaran: use the limits in your own boat's manual.",
-    "The wind must stay at or above a limit for 30 seconds. One step behind gives an amber notice; two steps or more, or No main, gives a red alarm over any screen. It ends when the wind has been 2 kts below the limit for 2 minutes, so gusts and lulls don't make it come and go.",
-    "On the alarm, Done saves the advised sail plan as the one that is up, and Silence mutes it for 10 minutes. The sail plan, the on/off switch and Silence are shared by all the displays.",
+    "Tap the sail icon to choose which sails are up and to turn the reminder to reef on or off. It starts off, until I have set the limits for my own boat.",
+    "Reef alarm: the display can't see the sails, so it compares the sail plan the crew has set with the apparent wind. Default limits in kts of apparent wind, upwind / downwind (change to downwind when the apparent wind passes 105 degrees, and back to upwind at 95): Reef 1, genoa 2/3 at 18 / 15; Reef 2, genoa 1/2 at 25 / 20; Reef 3, genoa 1/3 at 30 / 25; Reef 3, genoa 1/5 at 35 / 30; No main, genoa 1/10 at 40 / 35. These are for a Lucia 40 catamaran: use the limits in your own boat's manual.",
+    "The wind must stay at or above a limit for 30 seconds. One step behind gives an amber notice along the bottom; the speed and the depth shrink and move up, so all three numbers stay visible; two steps or more, or No main, gives a red alarm over any screen. It ends when the wind has been 2 kts below the limit for 2 minutes, so gusts and lulls don't make it come and go.",
+    "On the alarm, Done saves the advised sail plan as the one that is up, and Silence mutes it for 10 minutes. With several displays, they share the sail plan, the on/off switch and Silence: ask me how they should do that. Leave it out with one display.",
     "Remember these choices after a restart.",
-    "A small red bell by the depth shows that the shallow alarm is set.",
-    "Show \"--\" when a value is older than 5 seconds. When no data arrives at all, fade the screen to grey and show a red \"No instrument data\" label.",
+    "A small red bell by the depth shows that the shallow alarm is set. When the depth is less than the limit, the depth number blinks red. Clear the alarm only after 10 seconds at 0.3 meters deeper than the limit. The limit, from 0.1 to 10 meters or Off, is set on the Depth screen; if there is no Depth screen, let me set it by holding the depth for one second.",
+    "Show \"--\" when a value is older than 5 seconds. When nothing has arrived for 10 seconds, fade the screen to grey and show a red \"No instrument data\" label in the middle.",
+    "If only the wind, the speed or the depth is missing, show \"--\" for that value and keep the rest as it is.",
+    "Without a heading the compass can't be read, so in HDG show only the ring and its ticks, without numbers or N, E, S and W, and a dimmed badge with \"--\". Keep the arrows: they show the wind from the bow. In AWS and TWS show the 0 at the top instead of the badge, and no N.",
     "Three color sets: Normal (light on near-black), Day (black on white) and Night (dim red on black). Swipe down to change."
-  ]
+  ],
+  "note": "State clearly whether the depth is below the keel or the transducer. They can differ by meters."
 }
