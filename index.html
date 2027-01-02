@@ -38,7 +38,7 @@ button[aria-pressed=true],button.main{background:var(--acc);color:var(--acctx);b
 .card span{font-size:14px;color:var(--mut)}
 .detail{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:32px;margin-top:16px}
 .detail>div:first-child img{width:100%;height:auto;border-radius:12px;border:1px solid var(--line);display:block}
-.views{display:grid;grid-template-columns:repeat(2,minmax(0,220px));gap:14px;list-style:none;margin:0;padding:0}
+.views{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:14px;list-style:none;margin:0;padding:0}
 .views img{display:block;width:100%;height:auto;border-radius:12px;border:1px solid var(--line)}
 @media (max-width:760px){.detail{grid-template-columns:minmax(0,1fr)}}
 ul{margin:0 0 12px;padding-left:20px}
@@ -182,7 +182,7 @@ ${d.note?`\nIMPORTANT\n- ${d.note}\n`:''}
 RULES
 - Only read from the boat. Never send anything to the NMEA 2000 network, the autopilot or the engines.
 - Missing or old data must be clearly visible. Never keep showing an old value as if it were current.
-- Check how old every value is, without depending on internet time: many boats have none.${$('#src').value==='signalk'||$('#src').value==='choose'?` Right after connecting, a Signal K server can send values that are hours old. Compare their time stamps with the server's own time, which is in its first message, and leave out old ones. After that, count the age from when a value arrives. Subscribe with policy "instant", because the default policy repeats old values.`:' Count the age from when a value arrives.'}
+- Check how old every value is, without depending on internet time: many boats have none.${$('#src').value==='signalk'||$('#src').value==='choose'?` Right after connecting, a Signal K server can send values that are hours old. Only in the first 15 seconds, compare their time stamps with the server's own time, which is in its first message, and leave out values more than 10 seconds old. From then on ignore the time stamps and count the age from when a value arrives: the server's clock can jump, for example when a Raspberry Pi finds the right time. If the first message has no time, skip the comparison. Subscribe with policy "instant", because the default policy repeats old values.`:' Count the age from when a value arrives.'}
 - Show numbers exactly as the Numbers line under BEHAVIOR says: decimals, rounding and dashes for missing data.
 - Redraw only the parts of the screen that changed, so the screen stays smooth and quick.
 - Do not put Wi-Fi names or passwords in the code. Let me enter them on the display or on a setup page, and keep them after a restart.

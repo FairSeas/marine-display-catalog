@@ -19,6 +19,7 @@
     "night": "night.png"
   },
   "views": [
+    { "file": "aws-day.png", "title": "AWS view in Day colors" },
     { "file": "tws.png", "title": "TWS view" },
     { "file": "cmp.png", "title": "CMP view" }
   ],
@@ -45,7 +46,7 @@
       "unit": "m/s"
     },
     {
-      "label": "True wind direction, only if the heading is missing",
+      "label": "True wind direction, if it can't be worked out from the heading and the true wind angle",
       "signalk": "environment.wind.directionTrue",
       "unit": "rad, from north"
     },
@@ -63,13 +64,13 @@
     "A reminder to reef, based on the sails you have set."
   ],
   "layout": [
-    "Compass ring almost as wide as the screen. In AWS, TWS and HDG the heading sits in a small badge at the top, and replaces the 0 there. CMP has no heading badge: N is at the top.",
-    "What each view shows. AWS: apparent speed and log, large A, ring from the bow. TWS: true speed and log, large T, ring from the bow. HDG: apparent speed and log, large A, compass with the heading at the top. CMP: true speed and log, large T, compass with north at the top. The view's letters and the log are blue in AWS and yellow in TWS and CMP. In HDG the letters are white and the log is blue.",
+    "Compass ring almost as wide as the screen. In AWS, TWS and HDG the heading sits in a small badge at the top. In AWS and TWS it replaces the 0 there. CMP has no heading badge: N is at the top.",
+    "What each view shows. AWS: apparent speed and log, large A, ring from the bow. TWS: true speed and log, large T, ring from the bow. HDG: apparent speed and log, large A, compass with the heading at the top. CMP: true speed and log, large T, compass with north at the top. The view's letters and the log are blue in AWS and yellow in TWS and CMP. In HDG the letters have the color of the large number and the log is blue.",
     "Wind speed in the middle, large enough to read from the helm.",
     "Two solid triangles on the ring point inward from where the wind comes: A in blue for apparent wind, T in yellow for true wind (orange in Day colors). The wind of the chosen view is the large one. It lies across the ring, 56 pixels long and 44 wide, with its letter just outside the ring. The other is small, 25 pixels long and 28 wide, inside the ring and tight to it, with its letter on it. Both have a thin edge in the background color, so they stay apart from each other and from the sectors. A is large in AWS and HDG, T in TWS. CMP has only the large T.",
     "In the AWS and TWS views the ring is the wind angle from the bow, 0 at the top and 180 at the bottom, numbered every 30 degrees on each side. Close-hauled sectors from 35 to 65 degrees, 18 pixels deep from the ring inward: red to port, green to starboard. That suits a cruising catamaran; most single-hulled boats point higher, for example 20 to 60.",
     "A round N badge sits on the ring and shows where north is, turning with the heading (dark letter on white, white on black in Day colors). Leave it out while there is no heading.",
-    "In HDG and CMP the ring is a compass with a number every 30 degrees. N, E, S and W sit centered on the ring line, N in its badge, with a short bar between each letter and its number.",
+    "In HDG and CMP the ring is a compass with a number every 30 degrees. N, E, S and W sit centered on the ring line, N in its badge, with a bar of 8 pixels between each letter and its number.",
     "Draw in this order: the log, the ring with its numbers, the large arrow, the small arrow, the letters N, E, S and W, the heading badge, and last the letter of the large arrow. Then everything stays readable when they meet.",
     "A thin wind speed log across the bottom.",
     "A sail icon in the top right corner shows which sails are up, as the crew has set it. It goes from pale yellow at full sail to red at No main, is dim red in Night colors, and is grey when the reminder to reef is off. Leave it out if you do not want that.",
@@ -79,7 +80,7 @@
     "Numbers: Wind speed is a whole number in kts, km/h and mph; in m/s it keeps one decimal below 10 (6.7) and is whole from 10. The heading and the angles on the ring are whole degrees. Missing values show as --, never an old number.",
     "Tap the title to change the wind unit: kts, km/h, mph and m/s.",
     "Tap the letters inside the ring to change the view: AWS (apparent wind), TWS (true wind), HDG (compass that turns with the boat) and CMP (compass with north at the top).",
-    "Tap the sail icon to choose which sails are up and to turn the reminder to reef on or off.",
+    "Tap the sail icon to choose which sails are up and to turn the reminder to reef on or off. It starts off, until I have set the limits for my own boat.",
     "Reef alarm: the display can't see the sails, so it compares the sail plan the crew has set with the apparent wind. Default limits in kts of apparent wind, upwind / downwind (change to downwind when the apparent wind passes 105 degrees, and back to upwind at 95): Reef 1, genoa 2/3 at 18 / 15; Reef 2, genoa 1/2 at 25 / 20; Reef 3, genoa 1/3 at 30 / 25; Reef 3, genoa 1/5 at 35 / 30; No main, genoa 1/10 at 40 / 35. These are for a Lucia 40 catamaran: use the limits in your own boat's manual.",
     "The wind must stay at or above a limit for 30 seconds. One step behind gives an amber notice along the bottom that leaves the wind speed visible; two steps or more, or No main, gives a red alarm over any screen. It ends when the wind has been 2 kts below the limit for 2 minutes, so gusts and lulls don't make it come and go.",
     "On the alarm, Done saves the advised sail plan as the one that is up, and Silence mutes it for 10 minutes. With several displays, they share the sail plan, the on/off switch and Silence: ask me how they should do that. Leave it out with one display.",
@@ -88,8 +89,8 @@
     "The line at the bottom shows the last 15 minutes, one sample every 10 seconds, newest at the left, with the highest and lowest value marked. It is at least 1 kt high from bottom to top, so steady wind looks steady. Leave out the two values when they are equal.",
     "Show \"--\" when a value is older than 5 seconds. When nothing has arrived for 10 seconds, fade the screen to grey and show a red \"No instrument data\" label in the middle.",
     "If only the wind is missing, show \"--\" and a red \"No wind data\" label.",
-    "Without a heading the compass can't be read, so in HDG show only the ring and its ticks, without numbers or N, E, S and W, and \"--\" in the badge. Keep the arrows: they show the wind from the bow. In AWS and TWS show the 0 at the top instead of the badge, and no N.",
-    "In CMP north is always up, so its numbers don't need a heading. The arrow needs the true wind direction: the heading plus the true wind angle, or environment.wind.directionTrue. When that direction is unknown, show only the ring and its ticks there too.",
+    "Without a heading the compass can't be read, so in HDG show only the ring and its ticks, without numbers or N, E, S and W, and a dimmed badge with \"--\". Keep the arrows: they show the wind from the bow. In AWS and TWS show the 0 at the top instead of the badge, and no N.",
+    "In CMP show the numbers and N, E, S and W only while the true wind direction is known: the heading plus the true wind angle, or environment.wind.directionTrue. Otherwise show only the ring and its ticks.",
     "Three color sets: Normal (light on near-black), Day (black on white) and Night (dim red on black). Swipe down to change."
   ]
 }
